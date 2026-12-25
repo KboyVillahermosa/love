@@ -603,30 +603,225 @@
         color: var(--text-muted);
       }
 
-      /* Fullscreen Photo Lightbox */
+      /* Fullscreen Photo Lightbox Carousel */
       .lightbox {
         position: fixed;
         inset: 0;
         z-index: 100;
-        background: rgba(24, 6, 12, 0.88);
-        backdrop-filter: blur(8px);
+        background: rgba(24, 6, 12, 0.92);
+        backdrop-filter: blur(10px);
         display: none;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 24px;
-        cursor: zoom-out;
+        padding: 24px 64px;
       }
 
       .lightbox.open {
         display: flex;
       }
 
+      .lightbox-img-stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        max-width: 100%;
+        max-height: 80vh;
+      }
+
       .lightbox img {
-        max-width: 92vw;
-        max-height: 88vh;
+        max-width: 88vw;
+        max-height: 78vh;
+        width: auto;
+        height: auto;
         border-radius: 18px;
-        border: 2.5px solid rgba(243, 210, 140, 0.8);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+        border: 2.5px solid rgba(243, 210, 140, 0.85);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        object-fit: contain;
+      }
+
+      .lightbox-caption {
+        margin-top: 14px;
+        color: #fff6ea;
+        font-family: "Dancing Script", cursive;
+        font-size: 1.55rem;
+        text-align: center;
+      }
+
+      .lightbox-counter {
+        margin-top: 4px;
+        color: rgba(243, 210, 140, 0.9);
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+      }
+
+      .lightbox-btn {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(243, 210, 140, 0.7);
+        background: rgba(185, 28, 60, 0.72);
+        color: #fff;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s ease, transform 0.2s ease;
+        z-index: 105;
+      }
+
+      .lightbox-btn:hover {
+        background: rgba(185, 28, 60, 0.96);
+        transform: translateY(-50%) scale(1.08);
+      }
+
+      .lightbox-prev {
+        left: 16px;
+      }
+
+      .lightbox-next {
+        right: 16px;
+      }
+
+      .lightbox-close {
+        position: fixed;
+        top: 18px;
+        right: 20px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(243, 210, 140, 0.7);
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        font-size: 1.35rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s ease, transform 0.2s ease;
+        z-index: 105;
+      }
+
+      .lightbox-close:hover {
+        background: rgba(185, 28, 60, 0.9);
+        transform: scale(1.08);
+      }
+
+      /* Christmas Memories Gallery Grid */
+      .gallery-section {
+        margin: 38px auto;
+        padding: 30px 22px;
+        border-radius: 28px;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 244, 246, 0.85),
+          rgba(255, 250, 241, 0.9)
+        );
+        border: 1.5px solid rgba(200, 146, 59, 0.45);
+        box-shadow: 0 12px 30px rgba(185, 28, 60, 0.08);
+      }
+
+      .gallery-heading {
+        font-family: "Dancing Script", cursive;
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: var(--xmas-red);
+        margin-bottom: 6px;
+      }
+
+      .gallery-sub {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 24px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .gallery-card {
+        background: #ffffff;
+        padding: 10px 10px 14px;
+        border-radius: 18px;
+        border: 1.5px solid rgba(243, 210, 140, 0.7);
+        box-shadow: 0 10px 24px rgba(153, 27, 53, 0.12);
+        cursor: zoom-in;
+        transition: transform 0.32s ease, box-shadow 0.32s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .gallery-card:nth-child(odd) {
+        transform: rotate(-0.9deg);
+      }
+
+      .gallery-card:nth-child(even) {
+        transform: rotate(0.9deg);
+      }
+
+      .gallery-card:hover {
+        transform: rotate(0deg) translateY(-6px) scale(1.02);
+        box-shadow: 0 18px 36px rgba(153, 27, 53, 0.2),
+          0 0 20px rgba(243, 210, 140, 0.35);
+        z-index: 2;
+      }
+
+      .gallery-thumb {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #fff5f6;
+      }
+
+      .gallery-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.45s ease;
+      }
+
+      .gallery-card:hover .gallery-thumb img {
+        transform: scale(1.06);
+      }
+
+      .gallery-cap {
+        margin-top: 10px;
+        font-family: "Dancing Script", cursive;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--xmas-red);
+        line-height: 1.25;
+      }
+
+      @media (max-width: 768px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+
+        .gallery-section {
+          padding: 22px 14px;
+        }
+
+        .lightbox {
+          padding: 20px 14px;
+        }
+
+        .lightbox-btn {
+          width: 38px;
+          height: 38px;
+          font-size: 1.25rem;
+        }
       }
 
       /* Love Letter */
@@ -1068,12 +1263,13 @@
             <div
               class="polaroid-card"
               id="memory-photo-card"
+              data-index="0"
               title="Tap to view full photo"
             >
               <div class="polaroid-ribbon">🎄 Us • Timeless Memories ✨</div>
               <div class="polaroid-img-wrap">
                 <img
-                  src="./image/31st.jpg"
+                  src="./image/31st/1.jpg"
                   alt="Kboy and MJ Timeless Photobooth strips with blue and white roses"
                 />
               </div>
@@ -1147,6 +1343,16 @@
             </p>
           </div>
 
+          <!-- Christmas Memories Gallery (All 14 Unique Photos) -->
+          <div class="gallery-section">
+            <h2 class="gallery-heading">Our Cherished Memories 🎄📸</h2>
+            <p class="gallery-sub">
+              Every picture reminds me how lucky I am to have you — tap any
+              photo to view full size ✨
+            </p>
+            <div class="gallery-grid" id="gallery-grid"></div>
+          </div>
+
           <!-- Interactive Christmas Gift Notes -->
           <div class="love-jar">
             <div class="love-jar-title">
@@ -1186,10 +1392,35 @@
     </div>
 
     <div class="lightbox" id="photo-lightbox" aria-hidden="true">
-      <img
-        src="./image/31st.jpg"
-        alt="Kboy and MJ Timeless Photobooth strips full view"
-      />
+      <button
+        type="button"
+        class="lightbox-close"
+        id="lightbox-close"
+        aria-label="Close photo viewer"
+      >
+        ✕
+      </button>
+      <button
+        type="button"
+        class="lightbox-btn lightbox-prev"
+        id="lightbox-prev"
+        aria-label="Previous photo"
+      >
+        ‹
+      </button>
+      <div class="lightbox-img-stage">
+        <img id="lightbox-img" src="./image/31st/1.jpg" alt="Memory photo" />
+      </div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <div class="lightbox-counter" id="lightbox-counter"></div>
+      <button
+        type="button"
+        class="lightbox-btn lightbox-next"
+        id="lightbox-next"
+        aria-label="Next photo"
+      >
+        ›
+      </button>
     </div>
 
     <script>
@@ -1355,27 +1586,165 @@
         spawnBurst(e.clientX, e.clientY);
       });
 
-      // Photo lightbox
+      // Photo Gallery + Lightbox Carousel (14 unique memories)
+      const galleryPhotos = [
+        {
+          src: "./image/31st/1.jpg",
+          caption: "My favorite person & my favorite gift 🤍",
+        },
+        {
+          src: "./image/31st/2.jpg",
+          caption: "So lucky to hold on to you 🎄",
+        },
+        {
+          src: "./image/31st/3.jpg",
+          caption: "Every moment with you is priceless ✨",
+        },
+        {
+          src: "./image/31st/4.jpg",
+          caption: "Thank you for loving me always 💖",
+        },
+        {
+          src: "./image/31st/5.jpg",
+          caption: "My safest place & sweetest smile 🌹",
+        },
+        {
+          src: "./image/31st/6.jpg",
+          caption: "Grateful for your second chance 🤍",
+        },
+        {
+          src: "./image/31st/7.jpg",
+          caption: "You make my world brighter 🌟",
+        },
+        {
+          src: "./image/31st/8.jpg",
+          caption: "31 months & counting, mahal ko 💕",
+        },
+        {
+          src: "./image/31st/9.jpg",
+          caption: "My best Christmas blessing 🎁",
+        },
+        {
+          src: "./image/31st/10.jpg",
+          caption: "Forever proud of you, MJ ✨",
+        },
+        {
+          src: "./image/31st/11.jpg",
+          caption: "Ikaw ug ako, always ❄️",
+        },
+        {
+          src: "./image/31st/12.jpg",
+          caption: "Still choosing you every single day 💗",
+        },
+        {
+          src: "./image/31st/13.jpg",
+          caption: "Love kaayo tika, lovelove 🎄",
+        },
+        {
+          src: "./image/31st/14.jpg",
+          caption: "Merry Christmas & Happy 31st Monthsary ❤️",
+        },
+      ];
+
+      const galleryGrid = document.getElementById("gallery-grid");
+      galleryPhotos.slice(1).forEach((photo, offset) => {
+        const idx = offset + 1;
+        const card = document.createElement("div");
+        card.className = "gallery-card";
+        card.innerHTML = `
+          <div class="gallery-thumb">
+            <img src="${photo.src}" alt="Memory ${idx + 1}" loading="lazy" />
+          </div>
+          <div class="gallery-cap">${photo.caption}</div>
+        `;
+        card.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openLightbox(idx);
+        });
+        galleryGrid.appendChild(card);
+      });
+
       const photoCard = document.getElementById("memory-photo-card");
       const lightbox = document.getElementById("photo-lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const lightboxCounter = document.getElementById("lightbox-counter");
+      const lightboxPrev = document.getElementById("lightbox-prev");
+      const lightboxNext = document.getElementById("lightbox-next");
+      const lightboxClose = document.getElementById("lightbox-close");
+
+      let currentPhotoIndex = 0;
+
+      function renderLightbox() {
+        const item = galleryPhotos[currentPhotoIndex];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.caption;
+        lightboxCaption.textContent = item.caption;
+        lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${
+          galleryPhotos.length
+        }`;
+      }
+
+      function openLightbox(index) {
+        currentPhotoIndex = index;
+        renderLightbox();
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+      }
+
+      function stepLightbox(delta) {
+        currentPhotoIndex =
+          (currentPhotoIndex + delta + galleryPhotos.length) %
+          galleryPhotos.length;
+        renderLightbox();
+      }
 
       photoCard.addEventListener("click", (e) => {
         e.stopPropagation();
-        lightbox.classList.add("open");
-        lightbox.setAttribute("aria-hidden", "false");
+        openLightbox(0);
+      });
+
+      lightboxPrev.addEventListener("click", (e) => {
+        e.stopPropagation();
+        stepLightbox(-1);
+      });
+
+      lightboxNext.addEventListener("click", (e) => {
+        e.stopPropagation();
+        stepLightbox(1);
+      });
+
+      lightboxClose.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeLightbox();
       });
 
       lightbox.addEventListener("click", (e) => {
         e.stopPropagation();
-        lightbox.classList.remove("open");
-        lightbox.setAttribute("aria-hidden", "true");
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      let touchStartX = 0;
+      lightbox.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      });
+      lightbox.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
       });
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && lightbox.classList.contains("open")) {
-          lightbox.classList.remove("open");
-          lightbox.setAttribute("aria-hidden", "true");
-        }
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        if (e.key === "ArrowRight") stepLightbox(1);
       });
     </script>
   </body>
