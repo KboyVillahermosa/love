@@ -859,9 +859,125 @@
 
       .salutation {
         font-family: "Playfair Display", serif;
-        font-size: 1.22rem;
+        font-size: 1.24rem;
         font-weight: 600;
         color: var(--xmas-red);
+      }
+
+      .letter-chapter {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 28px 0 16px;
+        font-family: "Dancing Script", cursive;
+        font-size: 1.85rem;
+        font-weight: 700;
+        color: var(--xmas-green);
+        text-align: center;
+      }
+
+      .letter-chapter::before,
+      .letter-chapter::after {
+        content: "";
+        flex: 1;
+        max-width: 90px;
+        height: 1.5px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(200, 146, 59, 0.65),
+          transparent
+        );
+      }
+
+      .apology-box {
+        margin: 26px 0;
+        padding: 24px 26px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #fff0f3, #fff7f2);
+        border: 1.5px solid rgba(185, 28, 60, 0.25);
+        box-shadow: inset 0 2px 12px rgba(255, 195, 210, 0.25),
+          0 8px 24px rgba(185, 28, 60, 0.08);
+      }
+
+      .apology-box h3 {
+        font-family: "Dancing Script", cursive;
+        font-size: 2rem;
+        color: var(--xmas-red);
+        text-align: center;
+        margin-bottom: 12px;
+      }
+
+      .apology-box p {
+        background: rgba(255, 255, 255, 0.72);
+        border-left: 3.5px solid rgba(200, 146, 59, 0.6);
+        margin-bottom: 14px;
+      }
+
+      .apology-box p:last-child {
+        margin-bottom: 0;
+      }
+
+      .jar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .jar-btn-outline {
+        background: transparent;
+        color: var(--xmas-red);
+        border: 1.5px solid rgba(185, 28, 60, 0.45);
+        border-radius: 999px;
+        padding: 11px 22px;
+        font-family: "Poppins", sans-serif;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .jar-btn-outline:hover {
+        background: rgba(185, 28, 60, 0.08);
+        transform: translateY(-2px);
+      }
+
+      .all-notes-list {
+        display: none;
+        margin-top: 22px;
+        text-align: left;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .all-notes-list.open {
+        display: grid;
+      }
+
+      .mini-note-card {
+        background: linear-gradient(135deg, #fff6f8, #fffbf2);
+        border: 1px solid rgba(200, 146, 59, 0.35);
+        border-radius: 16px;
+        padding: 14px 16px;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: var(--text-body);
+      }
+
+      .mini-note-num {
+        display: inline-block;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        color: var(--xmas-red);
+        margin-right: 6px;
+      }
+
+      @media (max-width: 768px) {
+        .all-notes-list {
+          grid-template-columns: 1fr;
+        }
       }
 
       .highlight {
@@ -1287,59 +1403,137 @@
             </p>
 
             <p>
-              As we celebrate Christmas and welcome our
-              <span class="highlight">31st monthsary</span> together, my heart
-              is overflowing with gratitude. First of all,
-              <span class="highlight">thank you so much for loving me always</span>
-              — for your warm heart, your endless patience, and the way you keep
-              showing up for me with love that is so pure and genuine.
+              Today is so extra special to me — not only because it's Christmas,
+              but because we are also celebrating our
+              <span class="highlight">31st monthsary</span> together. Two years
+              and seven months, mahal. Every time I look at how far we've come
+              since May 26, 2024, my heart feels so full of love, peace, and
+              endless gratitude. Out of every gift anyone could ever wish for
+              this Christmas,
+              <span class="highlight">
+                having you in my life will always be the greatest gift of all </span
+              >.
+            </p>
+
+            <div class="letter-chapter">Thank You For Loving Me Always 🎄</div>
+
+            <p>
+              First of all, mahal ko,
+              <span class="highlight">
+                I am so thankful to you for loving me always </span
+              >. Thank you for loving me on my best days and even on the days
+              when I'm tired, quiet, stressed, or hard to understand. Thank you
+              for every message, every call, every little check-in, and every
+              quiet way you care for me even when we're miles apart. Your love
+              feels like home — warm, gentle, patient, and real.
             </p>
 
             <p>
-              More than anything, mahal,
+              You have no idea how much strength your love gives me every single
+              day. Whenever life feels heavy or exhausting, just knowing that
+              you're there — loving me, cheering for me, and believing in me —
+              makes everything lighter.
+              <span class="highlight">Sobra ko ka-thankful nimo, mahal</span>,
+              because you love with your whole heart and you never stop showing
+              me what genuine love looks like.
+            </p>
+
+            <div class="letter-chapter">
+              Thank You For Accepting Me Again 🤍
+            </div>
+
+            <div class="apology-box">
+              <h3>From The Deepest Part Of My Heart</h3>
+              <p>
+                More than anything else, mahal, I want to say
+                <span class="highlight">
+                  thank you for accepting me again despite everything that
+                  happened in the past </span
+                >. I know I hurt you before. I know there were moments where my
+                mistakes, my shortcomings, and my actions broke your heart and
+                made you cry — and I am truly, deeply sorry for every single
+                tear I ever caused you.
+              </p>
+              <p>
+                You had every reason to walk away and protect yourself, yet with
+                the softest, strongest, and most forgiving heart I have ever
+                known,
+                <span class="highlight">you still gave me another chance</span>.
+                You didn't give up on me. You didn't give up on us. You chose
+                grace when it wasn't easy, and you trusted me with your heart
+                all over again.
+              </p>
+              <p>
+                I will never forget what it took for you to forgive me and let
+                me back in. That second chance is not something I take lightly —
+                it is the most precious gift you have ever given me, and I will
+                spend every day proving to you that I am worthy of it.
+              </p>
+            </div>
+
+            <div class="letter-chapter">
+              I'm So Lucky To Have You In My Life 🌟
+            </div>
+
+            <p>
+              Sometimes I just pause and think to myself how unbelievably
               <span class="highlight">
-                thank you for accepting me again despite everything that
-                happened in the past </span
-              >. I know I hurt you before, and I will never forget how painful
-              those moments were for you. You had every reason to walk away, yet
-              with the kindest and bravest heart,
-              <span class="highlight">you still gave me another chance</span>.
-              That forgiveness is something I will treasure for the rest of my
-              life.
+                lucky I am to have you in my life </span
+              >, MJ. Not everyone gets to be loved by someone as kind, loyal,
+              understanding, and pure-hearted as you. You are rare, mahal ko.
+              Your smile, your laugh, your patience, your faith, and the way you
+              care for the people around you make me fall in love with you over
+              and over again.
             </p>
 
             <p>
-              <span class="highlight">
-                I am so, so lucky to have you in my life </span
-              >, lovelove. Out of all the gifts under any Christmas tree, nothing
-              could ever compare to the gift of still having you by my side.
-              Sobra kaayo ko ka-blessed ug ka-thankful nga ikaw gihapon ang
-              akong kauban — thank you for believing that I can be better, and
-              for choosing us again.
+              I am also so endlessly proud of you — proud of how hard you work,
+              how bravely you face your challenges, and how much you sacrifice
+              not only for your dreams and your family, but for us too. Please
+              never doubt your worth, lovelove. You deserve all the love,
+              respect, peace, and happiness in this world, and I want to spend
+              my life giving you exactly that.
             </p>
 
             <div class="gratitude-box">
               <h3>My Christmas &amp; 31st Monthsary Promise 🎁</h3>
               <p>
-                I will never take your second chance for granted, mahal. I
-                promise to protect your heart, love you gently, listen to you
-                deeply, and prove every single day that forgiving me and holding
-                on to me was worth it. Ikaw ug ako, always.
+                I promise to never take your love or your second chance for
+                granted, mahal. I promise to keep learning, keep growing, choose
+                patience over pride, communicate with honesty and gentleness,
+                and guard your heart like the treasure it is. I want to be the
+                reason you smile, feel safe, and feel deeply loved — every
+                single day from here on out.
               </p>
             </div>
 
+            <div class="letter-chapter">
+              My Christmas Wish &amp; Prayer For Us ✨
+            </div>
+
             <p>
-              Love kaayo tika, mahal ko. Thank you for staying, thank you for
-              forgiving me, and thank you for making my life brighter every
-              single day. May God fill your Christmas with peace, joy, and all
-              the blessings your beautiful heart deserves.
+              As we celebrate Christmas tonight and step into our 31st month
+              tomorrow, my prayer is simple: may God continue to bless you,
+              protect you, heal every past hurt completely, and fill your heart
+              with peace and joy. May He keep guiding our relationship,
+              strengthening our bond, and bringing us closer to the day we won't
+              have to count the distance anymore — when every Christmas morning
+              and every 26th of the month is spent right beside each other.
+            </p>
+
+            <p>
+              <span class="highlight">Love kaayo tika, mahal ko</span> — sobra
+              pa sa kaya nakong isulat diri. Thank you for loving me always.
+              Thank you for forgiving me, accepting me again, and giving me a
+              chance to love you better. I am the luckiest man alive because I
+              still get to call you mine.
             </p>
 
             <p>
               <span class="highlight">
-                Merry Christmas and Happy 31st Monthsary, my love </span
+                Merry Christmas and Happy 31st Monthsary, my love, my MJ </span
               >
-              — I am forever grateful for you, today and always 🎄💖❄️
+              — ikaw ug ako, today, tomorrow, and forever 🎄💖❄️
             </p>
           </div>
 
@@ -1353,18 +1547,27 @@
             <div class="gallery-grid" id="gallery-grid"></div>
           </div>
 
-          <!-- Interactive Christmas Gift Notes -->
+          <!-- Interactive Christmas Gift Notes (31 Messages for 31 Months) -->
           <div class="love-jar">
             <div class="love-jar-title">
-              Open a Christmas Love Note, MJ 🎁💌
+              31 Christmas &amp; Monthsary Messages For You, MJ 🎁💌
             </div>
             <div class="love-note-display" id="love-note-display">
-              Tap below to unwrap a little Christmas reminder from my heart ✨
+              One heartfelt message for each of our 31 months — tap below to
+              unwrap them one by one, or open all 31 at once ✨
             </div>
-            <button type="button" class="jar-btn" id="next-note-btn">
-              Unwrap a Note 🎁
-            </button>
-            <div class="jar-counter" id="jar-counter"></div>
+            <div class="jar-actions">
+              <button type="button" class="jar-btn" id="next-note-btn">
+                Unwrap Next Message 🎁
+              </button>
+              <button type="button" class="jar-btn-outline" id="toggle-all-btn">
+                Read All 31 Messages 📜
+              </button>
+            </div>
+            <div class="jar-counter" id="jar-counter">
+              31 heartfelt notes waiting for you 🤍
+            </div>
+            <div class="all-notes-list" id="all-notes-list"></div>
           </div>
 
           <div class="signature">
@@ -1500,22 +1703,55 @@
         setTimeout(createSnowflake, i * 160);
       }
 
-      // Interactive Christmas Love Notes
+      // 31 Interactive Christmas & Monthsary Love Notes (1 per month together)
       const loveNotes = [
-        "You are the greatest Christmas gift God ever gave me, mahal. So lucky to have you! 🎄💖",
-        "Thank you for forgiving me and accepting me again — I promise to treasure your heart every single day. 🤍",
-        "Even after everything we've been through, you still chose to love me. I will never take your second chance for granted. ✨",
-        "Merry Christmas, MJ! My biggest wish this year and every year is simply to keep loving you right. 🎁❤️",
-        "Sobra ko ka-blessed nga naa ka sa akong kinabuhi, mahal ko. Love kaayo tika always! ❄️💕",
-        "Every time I think of you, I'm reminded how lucky I am to be loved by someone with a heart as pure as yours. 🌟",
-        "Thank you for loving me always, even when I wasn't perfect. I'm becoming better every day for you and for us. 🌹",
-        "Merry Christmas and Happy 31st Monthsary, lovelove! Ikaw ug ako, today, tomorrow, and always. 🎄🤍",
+        "Merry Christmas and Happy 31st Monthsary, mahal ko! You are the sweetest gift in my life. 🎄💖",
+        "Thank you for loving me always — even on the days when I don't feel like I deserve it. 🤍",
+        "Thank you for accepting me again despite everything that happened in the past. I will never forget your grace. ✨",
+        "I am deeply sorry for the times I hurt you before, and endlessly grateful that you still gave me another chance. 🌹",
+        "I am so, so lucky to have you in my life, MJ. Not everyone gets to be loved by a heart as pure as yours. 🌟",
+        "Every single day with you feels like a second chance at happiness that I promise to protect forever. 🎁",
+        "Thank you for never giving up on us even when distance and past mistakes made things hard. 💕",
+        "Sobra kaayo ko ka-blessed nga ikaw gihapon ang akong kauban, mahal ko. Love kaayo tika always! ❄️",
+        "Out of all the gifts under any Christmas tree, still having you by my side is the only one that truly matters. 🎄",
+        "Thank you for believing that I can grow and become a better partner for you every single day. 🤍",
+        "Your forgiveness taught me what real, selfless love looks like — I promise never to abuse your kindness. 💖",
+        "Even after 31 months, your smile still melts my heart and brightens my whole day. 😊✨",
+        "I promise to protect your peace, treasure your feelings, and love you more gently every day. 🌸",
+        "Thank you for every late-night talk, every reassuring message, and every prayer you whisper for us. 🙏💕",
+        "You are my peace, my safe place, my best friend, and my forever home, lovelove. 🏡❤️",
+        "I am so proud of how strong, hardworking, and kind you are — never forget how amazing you are, MJ. ⭐",
+        "Distance may separate our cities, pero dili gyud niya mabulag atong gugma sa usag usa. 💌",
+        "Thank you for your endless patience with me, mahal. I'm trying every day to be the man you deserve. 🤍",
+        "Looking at our photobooth pictures reminds me how happy my heart is whenever I'm with you. 📸💖",
+        "I'm so thankful that God kept us together through every storm and brought us to our 31st month. 🎄✨",
+        "Whenever you feel tired or down, remember you always have me cheering for you and loving you wholeheartedly. 🌷",
+        "You deserve every bit of love, loyalty, and happiness in this world — and I want to give that to you. 🎁💗",
+        "Thank you for staying when leaving would have been easier. I will cherish that choice forever. 🤍",
+        "Every morning I wake up thankful that I still get to say 'good morning, mahal ko' to you. ☀️💕",
+        "My biggest Christmas wish is for your heart to always be happy, healed, peaceful, and deeply loved. 🎄🌟",
+        "I promise to listen better, understand deeper, and never let pride come between our love. 🤝❤️",
+        "31 months of loving you, and I still choose you without a single second of hesitation. 💍✨",
+        "Thank you for making my ordinary days feel extraordinary just by being in my life. ❄️💖",
+        "I can't wait for the Christmases and monthsaries when I can finally hug you tightly in person. 🤗🎄",
+        "No matter what 2027 brings, ikaw ug ako — facing everything hand in hand and heart to heart. 💕",
+        "Merry Christmas and Happy 31st Monthsary, my love! Thank you for everything — I love you forever, MJ. 🎄❤️❄️",
       ];
 
       let noteIndex = -1;
       const noteDisplay = document.getElementById("love-note-display");
       const nextNoteBtn = document.getElementById("next-note-btn");
+      const toggleAllBtn = document.getElementById("toggle-all-btn");
+      const allNotesList = document.getElementById("all-notes-list");
       const jarCounter = document.getElementById("jar-counter");
+
+      // Populate full 31-message list
+      loveNotes.forEach((text, i) => {
+        const card = document.createElement("div");
+        card.className = "mini-note-card";
+        card.innerHTML = `<span class="mini-note-num">#${i + 1}</span>${text}`;
+        allNotesList.appendChild(card);
+      });
 
       nextNoteBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -1523,11 +1759,19 @@
         noteDisplay.classList.add("fade");
         setTimeout(() => {
           noteDisplay.textContent = `"${loveNotes[noteIndex]}"`;
-          jarCounter.textContent = `Christmas Gift Note ${noteIndex + 1} of ${
+          jarCounter.textContent = `Message ${noteIndex + 1} of ${
             loveNotes.length
-          }`;
+          } 🎁`;
           noteDisplay.classList.remove("fade");
         }, 200);
+      });
+
+      toggleAllBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = allNotesList.classList.toggle("open");
+        toggleAllBtn.textContent = isOpen
+          ? "Hide All 31 Messages ▲"
+          : "Read All 31 Messages 📜";
       });
 
       // Music toggle
