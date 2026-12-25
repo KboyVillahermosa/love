@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 31st Monthsary, Mahal Ko</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap");
+
+      :root {
+        --rose-deep: #d61f69;
+        --rose-main: #ff2e88;
+        --rose-soft: #ff77b7;
+        --blush-bg: #fff5f9;
+        --gold-warm: #d99b52;
+        --text-body: #4a3a44;
+        --text-muted: #8a6d7b;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Poppins", sans-serif;
+        color: var(--text-body);
+        background: linear-gradient(
+          -45deg,
+          #ffd1e6 0%,
+          #ffe6f1 28%,
+          #fff5f9 55%,
+          #fde2ec 78%,
+          #ffc8e0 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 16s ease infinite;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Top Navigation Bar */
+      .top-bar {
+        position: fixed;
+        top: 16px;
+        left: 0;
+        right: 0;
+        z-index: 20;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 20px;
+        pointer-events: none;
+      }
+
+      .pill-btn {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        border: 1.5px solid rgba(255, 119, 183, 0.35);
+        color: var(--rose-deep);
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(214, 31, 105, 0.12);
+        transition: transform 0.25s ease, box-shadow 0.25s ease,
+          background 0.25s ease;
+      }
+
+      .pill-btn:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 12px 28px rgba(214, 31, 105, 0.2);
+      }
+
+      .music-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ccc;
+        transition: background 0.3s ease;
+      }
+
+      .pill-btn.playing .music-dot {
+        background: var(--rose-main);
+        box-shadow: 0 0 10px var(--rose-main);
+        animation: pulseDot 1.2s ease-in-out infinite;
+      }
+
+      @keyframes pulseDot {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.45);
+          opacity: 0.65;
+        }
+      }
+
+      /* Floating background elements */
+      .floating-elements,
+      .hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .floating-elements {
+        z-index: 0;
+      }
+
+      .hearts {
+        z-index: 1;
+      }
+
+      .floating-element {
+        position: absolute;
+        opacity: 0.6;
+        animation: gentleFloat 9s ease-in-out infinite;
+        filter: drop-shadow(0 4px 10px rgba(255, 105, 180, 0.25));
+      }
+
+      @keyframes gentleFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        35% {
+          transform: translateY(-22px) rotate(7deg);
+        }
+        70% {
+          transform: translateY(-10px) rotate(-6deg);
+        }
+      }
+
+      .heart {
+        position: absolute;
+        animation: floatUp 7s ease-in-out infinite;
+        filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.35));
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(105vh) rotate(0deg) scale(0.75);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.85;
+        }
+        85% {
+          opacity: 0.85;
+        }
+        100% {
+          transform: translateY(-12vh) rotate(220deg) scale(1.15);
+          opacity: 0;
+        }
+      }
+
+      /* Main Layout */
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 88px 20px 60px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .main-card {
+        position: relative;
+        background: linear-gradient(
+          155deg,
+          rgba(255, 255, 255, 0.96),
+          rgba(255, 246, 251, 0.95)
+        );
+        border-radius: 38px;
+        padding: 58px 54px;
+        text-align: center;
+        border: 2.5px solid rgba(255, 182, 213, 0.45);
+        box-shadow: 0 28px 75px rgba(214, 31, 105, 0.18),
+          0 10px 30px rgba(255, 150, 195, 0.16),
+          inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(22px);
+        overflow: hidden;
+      }
+
+      .main-card::before {
+        content: "";
+        position: absolute;
+        top: -40%;
+        left: -40%;
+        width: 180%;
+        height: 180%;
+        background: radial-gradient(
+            circle at 20% 30%,
+            rgba(255, 182, 213, 0.16) 0%,
+            transparent 48%
+          ),
+          radial-gradient(
+            circle at 82% 22%,
+            rgba(255, 214, 170, 0.14) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 60% 82%,
+            rgba(255, 119, 183, 0.12) 0%,
+            transparent 48%
+          );
+        animation: shimmer 12s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      @keyframes shimmer {
+        0%,
+        100% {
+          transform: rotate(0deg);
+        }
+        50% {
+          transform: rotate(180deg);
+        }
+      }
+
+      .card-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .decoration {
+        position: absolute;
+        font-size: 1.55em;
+        opacity: 0.48;
+        animation: twinkle 3.2s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .decoration:nth-child(even) {
+        animation-delay: 1.4s;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.4;
+          transform: scale(1) rotate(0deg);
+        }
+        50% {
+          opacity: 0.9;
+          transform: scale(1.22) rotate(12deg);
+        }
+      }
+
+      .date-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 20px;
+        border-radius: 999px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 224, 238, 0.9),
+          rgba(255, 241, 247, 0.95)
+        );
+        border: 1px solid rgba(255, 119, 183, 0.35);
+        color: var(--rose-deep);
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.4px;
+        margin-bottom: 18px;
+      }
+
+      .title {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(2.5rem, 5.5vw, 3.85rem);
+        font-weight: 700;
+        line-height: 1.15;
+        margin-bottom: 10px;
+        background: linear-gradient(45deg, #d61f69, #ff2e88, #ff77b7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 4px 14px rgba(255, 46, 136, 0.2));
+        animation: titleFloat 3.5s ease-in-out infinite;
+      }
+
+      @keyframes titleFloat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.03);
+        }
+      }
+
+      .subtitle {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 1.12rem;
+        color: var(--text-muted);
+        margin-bottom: 24px;
+      }
+
+      .big-heart {
+        font-size: 4.1rem;
+        margin: 12px 0 28px;
+        display: inline-block;
+        animation: heartbeat 2.1s ease-in-out infinite;
+        filter: drop-shadow(0 8px 16px rgba(255, 46, 136, 0.32));
+        cursor: pointer;
+        user-select: none;
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        15% {
+          transform: scale(1.16);
+        }
+        30% {
+          transform: scale(1.04);
+        }
+        45% {
+          transform: scale(1.24);
+        }
+        65% {
+          transform: scale(1.02);
+        }
+      }
+
+      /* Milestone Counter Box */
+      .counter-box {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 240, 248, 0.85),
+          rgba(255, 250, 253, 0.92)
+        );
+        border: 1.5px solid rgba(255, 145, 195, 0.35);
+        border-radius: 26px;
+        padding: 24px 20px;
+        margin: 0 auto 38px;
+        box-shadow: 0 10px 28px rgba(255, 105, 180, 0.1);
+      }
+
+      .counter-heading {
+        font-family: "Playfair Display", serif;
+        font-size: 1rem;
+        color: var(--rose-deep);
+        margin-bottom: 16px;
+        letter-spacing: 0.4px;
+      }
+
+      .counter-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .counter-item {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 16px;
+        padding: 12px 6px;
+        border: 1px solid rgba(255, 182, 213, 0.35);
+        box-shadow: 0 4px 12px rgba(255, 105, 180, 0.07);
+      }
+
+      .counter-value {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--rose-main);
+        line-height: 1.2;
+      }
+
+      .counter-label {
+        display: block;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .counter-sub {
+        margin-top: 14px;
+        font-size: 0.86rem;
+        color: var(--text-muted);
+      }
+
+      /* Love Letter */
+      .message {
+        text-align: left;
+        font-size: 1.07rem;
+        line-height: 2;
+        font-weight: 300;
+        margin-bottom: 34px;
+      }
+
+      .message p {
+        margin-bottom: 20px;
+        padding: 16px 22px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 242, 249, 0.52),
+          rgba(255, 252, 254, 0.65)
+        );
+        border-radius: 20px;
+        border-left: 4px solid rgba(255, 105, 180, 0.38);
+        transition: transform 0.3s ease, background 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .message p:hover {
+        transform: translateX(5px);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 232, 244, 0.65),
+          rgba(255, 248, 252, 0.75)
+        );
+        box-shadow: 0 6px 18px rgba(255, 105, 180, 0.1);
+      }
+
+      .salutation {
+        font-family: "Playfair Display", serif;
+        font-size: 1.22rem;
+        font-weight: 500;
+        color: var(--rose-deep);
+      }
+
+      .highlight {
+        color: var(--rose-deep);
+        font-weight: 600;
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: linear-gradient(
+          120deg,
+          rgba(255, 182, 213, 0.32),
+          rgba(255, 210, 230, 0.38)
+        );
+        position: relative;
+        display: inline-block;
+        transition: transform 0.25s ease;
+      }
+
+      .highlight:hover {
+        transform: scale(1.04);
+      }
+
+      .promise-card {
+        margin: 30px 0;
+        padding: 26px 28px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #ffe8f2, #fff5f8);
+        border: 1.5px solid rgba(214, 31, 105, 0.2);
+        box-shadow: inset 0 2px 12px rgba(255, 182, 213, 0.28),
+          0 8px 24px rgba(214, 31, 105, 0.08);
+        text-align: center;
+      }
+
+      .promise-card h3 {
+        font-family: "Dancing Script", cursive;
+        font-size: 2rem;
+        color: var(--rose-deep);
+        margin-bottom: 10px;
+      }
+
+      .promise-card p {
+        font-size: 1rem;
+        line-height: 1.85;
+        color: var(--text-body);
+        font-style: italic;
+        margin: 0;
+        padding: 0;
+        background: none;
+        border: none;
+      }
+
+      .promise-card p:hover {
+        transform: none;
+        background: none;
+        box-shadow: none;
+      }
+
+      /* Interactive Love Jar */
+      .love-jar {
+        margin: 34px auto;
+        padding: 28px 24px;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1.5px dashed rgba(255, 105, 180, 0.45);
+        box-shadow: 0 10px 26px rgba(255, 105, 180, 0.1);
+      }
+
+      .love-jar-title {
+        font-family: "Dancing Script", cursive;
+        font-size: 1.95rem;
+        color: var(--rose-deep);
+        margin-bottom: 10px;
+      }
+
+      .love-note-display {
+        min-height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 18px;
+        margin: 14px auto 18px;
+        max-width: 640px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #fff2f8, #fff9fc);
+        color: var(--text-body);
+        font-size: 1rem;
+        line-height: 1.7;
+        font-style: italic;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .love-note-display.fade {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      .jar-btn {
+        background: linear-gradient(135deg, #ff4fa3, #ff85c0);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 12px 26px;
+        font-family: "Poppins", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(255, 79, 163, 0.3);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .jar-btn:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 12px 26px rgba(255, 79, 163, 0.4);
+      }
+
+      .jar-counter {
+        margin-top: 10px;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+
+      /* Signature & CTA */
+      .signature {
+        margin-top: 34px;
+        font-family: "Dancing Script", cursive;
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--rose-deep);
+        line-height: 1.45;
+      }
+
+      .date-footer {
+        margin-top: 16px;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+
+      .cta-row {
+        margin-top: 34px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .btn-love {
+        background: linear-gradient(135deg, #d61f69 0%, #ff2e88 55%, #ff77b7 100%);
+        color: #fff;
+        text-decoration: none;
+        padding: 16px 38px;
+        border-radius: 999px;
+        font-family: "Dancing Script", cursive;
+        font-size: 1.45rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 12px 30px rgba(214, 31, 105, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .btn-love::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.32),
+          transparent
+        );
+        transition: left 0.55s ease;
+      }
+
+      .btn-love:hover::before {
+        left: 100%;
+      }
+
+      .btn-love:hover {
+        transform: translateY(-4px) scale(1.04);
+        box-shadow: 0 16px 38px rgba(214, 31, 105, 0.45);
+      }
+
+      .tap-hint {
+        margin-top: 18px;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+
+      @keyframes clickBurst {
+        0% {
+          transform: translate(-50%, 0) scale(0.3) rotate(0deg);
+          opacity: 1;
+        }
+        50% {
+          transform: translate(-50%, -34px) scale(1.25) rotate(160deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(-50%, -70px) scale(0.55) rotate(320deg);
+          opacity: 0;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .container {
+          padding: 78px 14px 40px;
+        }
+
+        .main-card {
+          padding: 36px 22px;
+          border-radius: 28px;
+        }
+
+        .counter-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .message {
+          font-size: 0.98rem;
+          line-height: 1.85;
+        }
+
+        .message p {
+          padding: 14px 16px;
+        }
+
+        .big-heart {
+          font-size: 3.2rem;
+        }
+
+        .pill-btn {
+          padding: 8px 14px;
+          font-size: 0.82rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <a href="index.html" class="pill-btn">← Home</a>
+      <button type="button" id="music-toggle" class="pill-btn">
+        <span class="music-dot"></span>
+        <span id="music-label">Play Our Song</span>
+      </button>
+    </div>
+
+    <audio id="bg-music" loop preload="none">
+      <source src="./image/duyog.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="floating-elements" aria-hidden="true">
+      <div class="floating-element" style="top: 10%; left: 5%; font-size: 2.3em">
+        🌸
+      </div>
+      <div
+        class="floating-element"
+        style="top: 18%; right: 9%; font-size: 1.9em; animation-delay: 2s"
+      >
+        ✨
+      </div>
+      <div
+        class="floating-element"
+        style="top: 42%; left: 12%; font-size: 2.6em; animation-delay: 4s"
+      >
+        🦋
+      </div>
+      <div
+        class="floating-element"
+        style="top: 60%; right: 6%; font-size: 2.1em; animation-delay: 1s"
+      >
+        🌷
+      </div>
+      <div
+        class="floating-element"
+        style="top: 80%; left: 7%; font-size: 2.3em; animation-delay: 3s"
+      >
+        💖
+      </div>
+      <div
+        class="floating-element"
+        style="top: 32%; right: 18%; font-size: 1.7em; animation-delay: 5s"
+      >
+        ⭐
+      </div>
+      <div
+        class="floating-element"
+        style="top: 72%; right: 14%; font-size: 2.1em; animation-delay: 6s"
+      >
+        💝
+      </div>
+    </div>
+
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="main-card">
+        <div class="decoration" style="top: 22px; left: 28px">🌸</div>
+        <div class="decoration" style="top: 38px; right: 34px">✨</div>
+        <div class="decoration" style="bottom: 70px; left: 36px">🦋</div>
+        <div class="decoration" style="bottom: 90px; right: 42px">🌷</div>
+
+        <div class="card-inner">
+          <div class="date-badge">
+            <span>🎄</span>
+            <span>December 26, 2026 • 2 Years &amp; 7 Months</span>
+            <span>💕</span>
+          </div>
+
+          <h1 class="title">Happy 31st Monthsary, Mahal Ko</h1>
+          <p class="subtitle">
+            From May 26, 2024 to December 26, 2026 — and still choosing you every
+            single day
+          </p>
+
+          <div
+            class="big-heart"
+            id="hero-heart"
+            title="Tap for extra love!"
+          >
+            💖
+          </div>
+
+          <!-- Live Time Together Counter -->
+          <div class="counter-box">
+            <div class="counter-heading">
+              Every Second Loving You Since May 26, 2024
+            </div>
+            <div class="counter-grid">
+              <div class="counter-item">
+                <span class="counter-value" id="years">2</span>
+                <span class="counter-label">Years</span>
+              </div>
+              <div class="counter-item">
+                <span class="counter-value" id="months">7</span>
+                <span class="counter-label">Months</span>
+              </div>
+              <div class="counter-item">
+                <span class="counter-value" id="days">0</span>
+                <span class="counter-label">Days</span>
+              </div>
+              <div class="counter-item">
+                <span class="counter-value" id="hours">00</span>
+                <span class="counter-label">Hours</span>
+              </div>
+              <div class="counter-item">
+                <span class="counter-value" id="minutes">00</span>
+                <span class="counter-label">Minutes</span>
+              </div>
+              <div class="counter-item">
+                <span class="counter-value" id="seconds">00</span>
+                <span class="counter-label">Seconds</span>
+              </div>
+            </div>
+            <div class="counter-sub" id="total-days-text">
+              31 wonderful months of choosing each other 🤍
+            </div>
+          </div>
+
+          <!-- Heartfelt Message -->
+          <div class="message">
+            <p class="salutation">
+              Happy 31st monthsary, my love, my MJ 🤍
+            </p>
+
+            <p>
+              Grabe kaayo mahal,
+              <span class="highlight">31 months na ta</span> — two years and
+              seven months of laughter, late-night talks, quiet prayers, and
+              holding on to each other no matter how far apart we are. Celebrating
+              another December 26 right after Christmas feels so special, because
+              out of every gift in this world,
+              <span class="highlight">you will always be my greatest blessing</span>.
+            </p>
+
+            <p>
+              Another whole year has passed since our 19th monthsary last
+              December, and looking back at everything we've been through, I am
+              just so proud of us. We've had busy days, tiring weeks, little
+              misunderstandings, and moments where distance felt extra heavy —
+              yet <span class="highlight">you stayed</span>. You never stopped
+              loving me, believing in me, and choosing our relationship even when
+              things weren't easy.
+            </p>
+
+            <p>
+              <span class="highlight">Love kaayo tika, mahal</span>, more than
+              words on any screen could ever explain. Thank you for your endless
+              patience, your soft heart, your hard work, and every single effort
+              you pour into us and into your dreams. I see how hard you work
+              every day, and I want you to never forget how deeply proud of you I
+              am — always.
+            </p>
+
+            <div class="promise-card">
+              <h3>My Promise For 2027 &amp; Always</h3>
+              <p>
+                No matter what seasons come our way next year, ikaw ug ako —
+                always. I promise to keep growing for you, listening to you,
+                protecting your peace, and loving you deeper every single month
+                until we never have to count the distance anymore.
+              </p>
+            </div>
+
+            <p>
+              I miss you so much every single day, lovelove. Even when we're
+              miles apart, you live in my heart, in my thoughts, and in every
+              plan I dream of for our future. May God continue to bless you,
+              strengthen us, and guide every step we take together.
+            </p>
+
+            <p>
+              Happy 31st monthsary, mahal ko. Here's to ending 2026 with a
+              grateful heart and stepping into a brand new year still hand in
+              hand, heart to heart.
+              <span class="highlight">I choose you today, tomorrow, and forever</span>
+              💕
+            </p>
+          </div>
+
+          <!-- Interactive Love Note Jar -->
+          <div class="love-jar">
+            <div class="love-jar-title">Little Reminders For You, MJ 💌</div>
+            <div class="love-note-display" id="love-note-display">
+              Tap the button below to open a sweet reminder from me ✨
+            </div>
+            <button type="button" class="jar-btn" id="next-note-btn">
+              Open a Love Note 💖
+            </button>
+            <div class="jar-counter" id="jar-counter"></div>
+          </div>
+
+          <div class="signature">
+            Forever yours,<br />
+            Kboy — with all my love &amp; endless gratitude 💗
+          </div>
+
+          <div class="date-footer">
+            31st Monthsary • December 26, 2026 • Ikaw ug ako, always 🤍
+          </div>
+
+          <div class="cta-row">
+            <a href="flower.html" class="btn-love">
+              <span>Click Here for Your Rose</span>
+              <span>🌹✨</span>
+            </a>
+          </div>
+
+          <div class="tap-hint">
+            Psst: tap anywhere on the page for floating love sparkles ✨
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Relationship start date: May 26, 2024
+      const START_DATE = new Date(2024, 4, 26, 0, 0, 0);
+
+      function updateTogetherTimer() {
+        const now = new Date();
+        if (now < START_DATE) return;
+
+        let years = now.getFullYear() - START_DATE.getFullYear();
+        let months = now.getMonth() - START_DATE.getMonth();
+        let days = now.getDate() - START_DATE.getDate();
+
+        if (days < 0) {
+          months -= 1;
+          const daysInPrevMonth = new Date(
+            now.getFullYear(),
+            now.getMonth(),
+            0
+          ).getDate();
+          days += daysInPrevMonth;
+        }
+
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        const totalDays = Math.floor(
+          (now - START_DATE) / (1000 * 60 * 60 * 24)
+        );
+        const totalMonths = years * 12 + months;
+
+        document.getElementById("years").textContent = years;
+        document.getElementById("months").textContent = months;
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = String(
+          now.getHours()
+        ).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(
+          now.getMinutes()
+        ).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(
+          now.getSeconds()
+        ).padStart(2, "0");
+
+        document.getElementById(
+          "total-days-text"
+        ).textContent = `${totalDays.toLocaleString()} days & ${totalMonths} months of loving you 🤍`;
+      }
+
+      updateTogetherTimer();
+      setInterval(updateTogetherTimer, 1000);
+
+      // Floating hearts background
+      function createHeart() {
+        const icons = [
+          "💖",
+          "💕",
+          "💗",
+          "💝",
+          "🌸",
+          "✨",
+          "🦋",
+          "🌷",
+          "🎀",
+          "🤍",
+        ];
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 4 + 5 + "s";
+        heart.style.fontSize = Math.random() * 14 + 14 + "px";
+        document.getElementById("hearts").appendChild(heart);
+
+        setTimeout(() => heart.remove(), 9500);
+      }
+
+      setInterval(createHeart, 650);
+      for (let i = 0; i < 10; i++) {
+        setTimeout(createHeart, i * 180);
+      }
+
+      // Interactive Love Note Jar
+      const loveNotes = [
+        "You are my peace, my favorite notification, and my safest home, mahal. 🤍",
+        "Even after 31 months, your smile still gives me butterflies every single time. 🦋",
+        "I am endlessly proud of your strength, your hard work, and the woman you are becoming. ✨",
+        "Distance can separate our cities, pero dili gyud niya mabulag atong kasingkasing. 💕",
+        "Thank you for loving me patiently — even on my imperfect days. I'll never take you for granted. 🌸",
+        "Every prayer I whisper before sleeping always has your name in it, MJ. 🙏💖",
+        "Someday we won't need screens to say goodnight — I can't wait to hold your hand for real. 💑",
+        "Love kaayo tika, mahal ko. Always remember that you are worthy, cherished, and deeply loved. 🌹",
+      ];
+
+      let noteIndex = -1;
+      const noteDisplay = document.getElementById("love-note-display");
+      const nextNoteBtn = document.getElementById("next-note-btn");
+      const jarCounter = document.getElementById("jar-counter");
+
+      nextNoteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        noteIndex = (noteIndex + 1) % loveNotes.length;
+        noteDisplay.classList.add("fade");
+        setTimeout(() => {
+          noteDisplay.textContent = `"${loveNotes[noteIndex]}"`;
+          jarCounter.textContent = `Reminder ${noteIndex + 1} of ${
+            loveNotes.length
+          }`;
+          noteDisplay.classList.remove("fade");
+        }, 200);
+      });
+
+      // Music toggle
+      const musicToggle = document.getElementById("music-toggle");
+      const musicLabel = document.getElementById("music-label");
+      const bgMusic = document.getElementById("bg-music");
+
+      musicToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (bgMusic.paused) {
+          bgMusic
+            .play()
+            .then(() => {
+              musicToggle.classList.add("playing");
+              musicLabel.textContent = "Pause Song";
+            })
+            .catch(() => {
+              musicLabel.textContent = "Tap Again to Play";
+            });
+        } else {
+          bgMusic.pause();
+          musicToggle.classList.remove("playing");
+          musicLabel.textContent = "Play Our Song";
+        }
+      });
+
+      // Heart burst on hero heart click
+      document.getElementById("hero-heart").addEventListener("click", (e) => {
+        e.stopPropagation();
+        for (let i = 0; i < 8; i++) {
+          setTimeout(() => {
+            spawnBurst(
+              e.clientX + (Math.random() * 90 - 45),
+              e.clientY + (Math.random() * 50 - 25)
+            );
+          }, i * 55);
+        }
+      });
+
+      function spawnBurst(x, y) {
+        const emojis = ["💕", "💖", "✨", "💝", "🌸", "🤍"];
+        const el = document.createElement("div");
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.position = "fixed";
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.fontSize = "24px";
+        el.style.pointerEvents = "none";
+        el.style.zIndex = "9999";
+        el.style.animation = "clickBurst 1s ease-out forwards";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+      }
+
+      document.body.addEventListener("click", (e) => {
+        spawnBurst(e.clientX, e.clientY);
+      });
+    </script>
+  </body>
+</html>
