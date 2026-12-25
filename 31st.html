@@ -3,19 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Merry Christmas &amp; Happy 31st Monthsary, Mahal Ko</title>
+    <title>Merry Christmas &amp; 31st Monthsary — Kboy &amp; MJ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap");
-
       :root {
-        --xmas-red: #b91c3c;
-        --xmas-crimson: #991b35;
-        --xmas-rose: #e11d63;
-        --xmas-green: #1b5e3c;
-        --xmas-gold: #c8923b;
-        --xmas-gold-soft: #f3d28c;
-        --text-body: #432d35;
-        --text-muted: #7e5d68;
+        --bg: #faf7f2;
+        --surface: #ffffff;
+        --surface-warm: #f4eee6;
+        --pine: #162820;
+        --pine-soft: #223b30;
+        --burgundy: #7c1d2e;
+        --burgundy-soft: rgba(124, 29, 46, 0.08);
+        --gold: #b68d4c;
+        --gold-line: rgba(182, 141, 76, 0.28);
+        --ink: #221d1f;
+        --ink-muted: #6c6165;
+        --radius-lg: 24px;
+        --radius-md: 16px;
       }
 
       * {
@@ -24,1580 +33,1271 @@
         padding: 0;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
-        min-height: 100vh;
-        font-family: "Poppins", sans-serif;
-        color: var(--text-body);
-        background: radial-gradient(
-            circle at 20% 15%,
-            rgba(200, 146, 59, 0.22) 0%,
-            transparent 40%
-          ),
-          radial-gradient(
-            circle at 82% 20%,
-            rgba(27, 94, 60, 0.28) 0%,
-            transparent 42%
-          ),
-          linear-gradient(
-            -45deg,
-            #2c0a16 0%,
-            #5e1229 28%,
-            #7d1935 55%,
-            #421527 80%,
-            #1e3328 100%
-          );
-        background-size: 100% 100%, 100% 100%, 350% 350%;
-        animation: nightGlow 18s ease infinite;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+          sans-serif;
+        font-weight: 400;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
         overflow-x: hidden;
-        position: relative;
       }
 
-      @keyframes nightGlow {
-        0% {
-          background-position: 0% 0%, 0% 0%, 0% 50%;
-        }
-        50% {
-          background-position: 0% 0%, 0% 0%, 100% 50%;
-        }
-        100% {
-          background-position: 0% 0%, 0% 0%, 0% 50%;
-        }
-      }
-
-      /* Twinkling Christmas String Lights at Top */
-      .christmas-lights {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 36px;
-        display: flex;
-        justify-content: space-around;
-        align-items: flex-start;
-        padding: 0 10px;
-        pointer-events: none;
-        z-index: 25;
-        overflow: hidden;
-      }
-
-      .christmas-lights::before {
-        content: "";
-        position: absolute;
-        top: 5px;
-        left: -2%;
-        width: 104%;
-        height: 12px;
-        border-bottom: 2px solid rgba(255, 224, 166, 0.35);
-        border-radius: 50%;
-      }
-
-      .bulb {
-        width: 11px;
-        height: 17px;
-        border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
-        margin-top: 10px;
-        position: relative;
-        animation: twinkleBulb 2.2s ease-in-out infinite;
-      }
-
-      .bulb::before {
-        content: "";
-        position: absolute;
-        top: -4px;
-        left: 2.5px;
-        width: 6px;
-        height: 5px;
-        background: #3d352e;
-        border-radius: 2px 2px 0 0;
-      }
-
-      .bulb.gold {
-        background: #ffd97d;
-        box-shadow: 0 0 14px 3px rgba(255, 217, 125, 0.85);
-      }
-
-      .bulb.red {
-        background: #ff4d6d;
-        box-shadow: 0 0 14px 3px rgba(255, 77, 109, 0.85);
-        animation-delay: 0.6s;
-      }
-
-      .bulb.green {
-        background: #4ade80;
-        box-shadow: 0 0 14px 3px rgba(74, 222, 128, 0.75);
-        animation-delay: 1.1s;
-      }
-
-      .bulb.warm {
-        background: #fff4d6;
-        box-shadow: 0 0 14px 3px rgba(255, 244, 214, 0.85);
-        animation-delay: 1.6s;
-      }
-
-      @keyframes twinkleBulb {
-        0%,
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.42;
-          transform: scale(0.9);
-        }
-      }
-
-      /* Top Navigation Bar */
-      .top-bar {
-        position: fixed;
-        top: 34px;
-        left: 0;
-        right: 0;
-        z-index: 20;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        max-width: 960px;
-        margin: 0 auto;
-        padding: 0 20px;
-        pointer-events: none;
-      }
-
-      .pill-btn {
-        pointer-events: auto;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 18px;
-        border-radius: 999px;
-        background: rgba(255, 250, 247, 0.92);
-        backdrop-filter: blur(12px);
-        border: 1.5px solid rgba(243, 210, 140, 0.75);
-        color: var(--xmas-red);
-        font-size: 0.88rem;
-        font-weight: 500;
-        text-decoration: none;
-        cursor: pointer;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-        transition: transform 0.25s ease, box-shadow 0.25s ease,
-          background 0.25s ease;
-      }
-
-      .pill-btn:hover {
-        transform: translateY(-2px);
-        background: #ffffff;
-        box-shadow: 0 12px 28px rgba(200, 146, 59, 0.35);
-      }
-
-      .music-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #c8b6bd;
-        transition: background 0.3s ease;
-      }
-
-      .pill-btn.playing .music-dot {
-        background: var(--xmas-green);
-        box-shadow: 0 0 10px var(--xmas-green);
-        animation: pulseDot 1.2s ease-in-out infinite;
-      }
-
-      @keyframes pulseDot {
-        0%,
-        100% {
-          transform: scale(1);
-          opacity: 1;
-        }
-        50% {
-          transform: scale(1.45);
-          opacity: 0.65;
-        }
-      }
-
-      /* Snowfall & Floating Festive Elements */
-      .snow-layer,
-      .floating-elements {
+      /* Subtle Snow Canvas */
+      #snow-canvas {
         position: fixed;
         inset: 0;
+        width: 100%;
+        height: 100%;
         pointer-events: none;
+        z-index: 40;
       }
 
-      .floating-elements {
-        z-index: 0;
+      /* Minimal Sticky Navigation */
+      .site-nav {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(250, 247, 242, 0.84);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(34, 29, 31, 0.07);
       }
 
-      .snow-layer {
-        z-index: 1;
-      }
-
-      .floating-element {
-        position: absolute;
-        opacity: 0.52;
-        animation: gentleFloat 9s ease-in-out infinite;
-        filter: drop-shadow(0 0 10px rgba(255, 220, 160, 0.35));
-      }
-
-      @keyframes gentleFloat {
-        0%,
-        100% {
-          transform: translateY(0) rotate(0deg);
-        }
-        35% {
-          transform: translateY(-20px) rotate(6deg);
-        }
-        70% {
-          transform: translateY(-9px) rotate(-6deg);
-        }
-      }
-
-      .snowflake {
-        position: absolute;
-        top: -30px;
-        color: rgba(255, 255, 255, 0.9);
-        text-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
-        animation: fallSnow linear forwards;
-        user-select: none;
-      }
-
-      @keyframes fallSnow {
-        0% {
-          transform: translateY(-5vh) translateX(0) rotate(0deg);
-          opacity: 0;
-        }
-        10% {
-          opacity: 0.92;
-        }
-        90% {
-          opacity: 0.85;
-        }
-        100% {
-          transform: translateY(108vh) translateX(var(--drift, 30px))
-            rotate(360deg);
-          opacity: 0;
-        }
-      }
-
-      /* Main Layout */
-      .container {
-        max-width: 900px;
+      .nav-inner {
+        max-width: 1180px;
         margin: 0 auto;
-        padding: 102px 20px 64px;
-        position: relative;
-        z-index: 2;
+        padding: 14px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
       }
 
-      .main-card {
+      .nav-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--ink);
+        font-size: 0.85rem;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        transition: color 0.2s ease;
+      }
+
+      .nav-back:hover {
+        color: var(--burgundy);
+      }
+
+      .nav-brand {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--pine);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .nav-anchor {
+        text-decoration: none;
+        color: var(--ink-muted);
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0.03em;
+        transition: color 0.2s ease;
+      }
+
+      .nav-anchor:hover {
+        color: var(--burgundy);
+      }
+
+      .audio-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--gold-line);
+        background: var(--surface);
+        color: var(--pine);
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .audio-pill:hover {
+        border-color: var(--burgundy);
+        color: var(--burgundy);
+        transform: translateY(-1px);
+      }
+
+      .eq-bars {
+        display: inline-flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 12px;
+      }
+
+      .eq-bars span {
+        width: 2.5px;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--gold);
+        transition: height 0.2s ease;
+      }
+
+      .audio-pill.playing {
+        background: var(--pine);
+        border-color: var(--pine);
+        color: #faf7f2;
+      }
+
+      .audio-pill.playing .eq-bars span {
+        background: #e5c687;
+        animation: eqBounce 0.9s ease-in-out infinite alternate;
+      }
+
+      .audio-pill.playing .eq-bars span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      .audio-pill.playing .eq-bars span:nth-child(3) {
+        animation-delay: 0.45s;
+      }
+
+      @keyframes eqBounce {
+        from {
+          height: 3px;
+        }
+        to {
+          height: 12px;
+        }
+      }
+
+      /* Editorial Hero Section */
+      .hero {
         position: relative;
-        background: linear-gradient(
-          160deg,
-          rgba(255, 252, 250, 0.97),
-          rgba(255, 245, 247, 0.96)
-        );
-        border-radius: 36px;
-        padding: 56px 52px;
-        text-align: center;
-        border: 2.5px solid rgba(243, 210, 140, 0.72);
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.42),
-          0 0 40px rgba(200, 146, 59, 0.2),
-          inset 0 1px 0 rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(20px);
+        background: linear-gradient(160deg, #162820 0%, #1d2f27 52%, #341620 100%);
+        color: #faf7f2;
         overflow: hidden;
       }
 
-      .main-card::before {
+      .hero::before {
         content: "";
         position: absolute;
-        top: -40%;
-        left: -40%;
-        width: 180%;
-        height: 180%;
+        inset: 0;
         background: radial-gradient(
-            circle at 18% 25%,
-            rgba(243, 210, 140, 0.16) 0%,
-            transparent 45%
+            circle at 18% 20%,
+            rgba(182, 141, 76, 0.18),
+            transparent 46%
           ),
           radial-gradient(
-            circle at 82% 20%,
-            rgba(185, 28, 60, 0.08) 0%,
-            transparent 45%
-          ),
-          radial-gradient(
-            circle at 55% 84%,
-            rgba(27, 94, 60, 0.07) 0%,
-            transparent 48%
+            circle at 82% 80%,
+            rgba(124, 29, 46, 0.34),
+            transparent 50%
           );
-        animation: shimmer 14s ease-in-out infinite;
         pointer-events: none;
       }
 
-      @keyframes shimmer {
-        0%,
-        100% {
-          transform: rotate(0deg);
-        }
-        50% {
-          transform: rotate(180deg);
-        }
-      }
-
-      .card-inner {
+      .hero-inner {
         position: relative;
-        z-index: 1;
+        z-index: 2;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 72px 24px 84px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 56px;
+        align-items: center;
       }
 
-      .decoration {
-        position: absolute;
-        font-size: 1.6em;
-        opacity: 0.6;
-        animation: twinkle 3.2s ease-in-out infinite;
-        pointer-events: none;
-      }
-
-      .decoration:nth-child(even) {
-        animation-delay: 1.4s;
-      }
-
-      @keyframes twinkle {
-        0%,
-        100% {
-          opacity: 0.45;
-          transform: scale(1) rotate(0deg);
-        }
-        50% {
-          opacity: 0.95;
-          transform: scale(1.2) rotate(10deg);
-        }
-      }
-
-      .date-badge {
+      .eyebrow {
         display: inline-flex;
         align-items: center;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-        padding: 8px 20px;
-        border-radius: 999px;
-        background: linear-gradient(
-          135deg,
-          rgba(185, 28, 60, 0.1),
-          rgba(27, 94, 60, 0.1)
-        );
-        border: 1.5px solid rgba(200, 146, 59, 0.55);
-        color: var(--xmas-red);
-        font-size: 0.88rem;
-        font-weight: 600;
-        letter-spacing: 0.4px;
-        margin-bottom: 18px;
-      }
-
-      .title {
-        font-family: "Dancing Script", cursive;
-        font-size: clamp(2.4rem, 5.2vw, 3.7rem);
-        font-weight: 700;
-        line-height: 1.18;
-        margin-bottom: 12px;
-        background: linear-gradient(
-          45deg,
-          #991b35,
-          #d61f52,
-          #c8923b,
-          #b91c3c
-        );
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        filter: drop-shadow(0 4px 12px rgba(185, 28, 60, 0.18));
-        animation: titleFloat 3.6s ease-in-out infinite;
-      }
-
-      @keyframes titleFloat {
-        0%,
-        100% {
-          transform: scale(1);
-        }
-        50% {
-          transform: scale(1.025);
-        }
-      }
-
-      .subtitle {
-        font-family: "Playfair Display", serif;
-        font-style: italic;
-        font-size: 1.08rem;
-        color: var(--text-muted);
+        gap: 10px;
+        font-size: 0.74rem;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #e5c687;
         margin-bottom: 22px;
       }
 
-      .hero-emblem {
-        display: inline-flex;
-        align-items: center;
-        gap: 14px;
-        font-size: 3.3rem;
-        margin: 6px 0 28px;
-        cursor: pointer;
-        user-select: none;
+      .eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: #e5c687;
       }
 
-      .hero-heart {
-        font-size: 4rem;
-        display: inline-block;
-        animation: heartbeat 2.1s ease-in-out infinite;
-        filter: drop-shadow(0 8px 16px rgba(185, 28, 60, 0.3));
+      .hero-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.8rem, 5.2vw, 4.45rem);
+        font-weight: 500;
+        line-height: 1.07;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+        margin-bottom: 22px;
       }
 
-      @keyframes heartbeat {
-        0%,
-        100% {
-          transform: scale(1);
-        }
-        15% {
-          transform: scale(1.16);
-        }
-        30% {
-          transform: scale(1.04);
-        }
-        45% {
-          transform: scale(1.24);
-        }
-        65% {
-          transform: scale(1.02);
-        }
+      .hero-title em {
+        font-style: italic;
+        color: #f0d7a7;
+        font-weight: 400;
       }
 
-      /* Milestone Counter Box */
-      .counter-box {
-        background: linear-gradient(
-          135deg,
-          rgba(255, 243, 245, 0.92),
-          rgba(255, 250, 242, 0.95)
-        );
-        border: 1.5px solid rgba(200, 146, 59, 0.45);
-        border-radius: 26px;
-        padding: 24px 20px;
-        margin: 0 auto 38px;
-        box-shadow: 0 10px 28px rgba(185, 28, 60, 0.08);
+      .hero-lead {
+        font-size: 1.02rem;
+        line-height: 1.8;
+        color: rgba(250, 247, 242, 0.8);
+        max-width: 520px;
+        margin-bottom: 34px;
+        font-weight: 300;
       }
 
-      .counter-heading {
-        font-family: "Playfair Display", serif;
-        font-size: 1rem;
-        font-weight: 600;
-        color: var(--xmas-green);
-        margin-bottom: 16px;
-        letter-spacing: 0.3px;
-      }
-
-      .counter-grid {
+      /* Minimal Live Timer Strip */
+      .timer-strip {
         display: grid;
         grid-template-columns: repeat(6, minmax(0, 1fr));
         gap: 10px;
+        padding: 18px 20px;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(229, 198, 135, 0.22);
+        backdrop-filter: blur(10px);
+        margin-bottom: 14px;
       }
 
-      .counter-item {
-        background: #ffffff;
-        border-radius: 16px;
-        padding: 12px 6px;
-        border: 1px solid rgba(200, 146, 59, 0.32);
-        box-shadow: 0 4px 12px rgba(185, 28, 60, 0.06);
+      .timer-unit {
+        text-align: center;
       }
 
-      .counter-value {
+      .timer-num {
         display: block;
-        font-family: "Playfair Display", serif;
-        font-size: 1.55rem;
-        font-weight: 700;
-        color: var(--xmas-red);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1.1;
+      }
+
+      .timer-lbl {
+        display: block;
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(229, 198, 135, 0.85);
+        margin-top: 4px;
+      }
+
+      .timer-footnote {
+        font-size: 0.8rem;
+        color: rgba(250, 247, 242, 0.62);
+        margin-bottom: 30px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        background: #faf7f2;
+        color: var(--pine);
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+      }
+
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 24px;
+        border-radius: 999px;
+        border: 1px solid rgba(250, 247, 242, 0.3);
+        color: #faf7f2;
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 500;
+        transition: background 0.25s ease, border-color 0.25s ease;
+      }
+
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(229, 198, 135, 0.6);
+      }
+
+      /* Architectural Framed Hero Photo */
+      .hero-photo-frame {
+        position: relative;
+        background: #faf7f2;
+        padding: 14px 14px 18px;
+        border-radius: var(--radius-lg);
+        box-shadow: 0 32px 70px rgba(0, 0, 0, 0.42);
+        cursor: zoom-in;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .hero-photo-frame:hover {
+        transform: translateY(-6px);
+      }
+
+      .hero-photo-wrap {
+        border-radius: 14px;
+        overflow: hidden;
+        aspect-ratio: 3 / 4;
+        background: #ece5dc;
+      }
+
+      .hero-photo-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s ease;
+      }
+
+      .hero-photo-frame:hover .hero-photo-wrap img {
+        transform: scale(1.03);
+      }
+
+      .hero-photo-meta {
+        margin-top: 14px;
+        padding: 0 4px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--ink);
+      }
+
+      .hero-photo-meta strong {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--pine);
+      }
+
+      .hero-photo-meta span {
+        font-size: 0.74rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      /* Shared Section Styles */
+      .section {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 96px 24px;
+      }
+
+      .section-header {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto 56px;
+      }
+
+      .section-kicker {
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 12px;
+      }
+
+      .section-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.1rem, 4vw, 3.1rem);
+        font-weight: 500;
+        line-height: 1.15;
+        color: var(--pine);
+        margin-bottom: 14px;
+      }
+
+      .section-desc {
+        color: var(--ink-muted);
+        font-size: 0.96rem;
+        font-weight: 300;
+      }
+
+      /* Editorial Letter Layout */
+      .letter-shell {
+        max-width: 820px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid rgba(34, 29, 31, 0.07);
+        border-radius: 32px;
+        padding: 64px 68px;
+        box-shadow: 0 24px 60px rgba(22, 40, 32, 0.05);
+      }
+
+      .letter-opening {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.65rem;
+        font-style: italic;
+        color: var(--burgundy);
+        margin-bottom: 28px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid var(--gold-line);
+      }
+
+      .chapter-block {
+        margin-top: 40px;
+      }
+
+      .chapter-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 14px;
+      }
+
+      .chapter-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(182, 141, 76, 0.2);
+      }
+
+      .letter-p {
+        font-size: 1.03rem;
+        line-height: 1.95;
+        color: #362e31;
+        margin-bottom: 20px;
+        font-weight: 300;
+      }
+
+      .letter-p strong {
+        font-weight: 600;
+        color: var(--pine);
+      }
+
+      .letter-em {
+        color: var(--burgundy);
+        font-weight: 500;
+      }
+
+      /* Refined Pull-Quote / Apology & Promise Cards */
+      .editorial-callout {
+        margin: 34px 0;
+        padding: 32px 34px;
+        border-radius: 20px;
+        background: var(--surface-warm);
+        border-left: 3px solid var(--burgundy);
+      }
+
+      .editorial-callout.pine-tone {
+        background: var(--pine);
+        color: #faf7f2;
+        border-left: 3px solid #e5c687;
+      }
+
+      .callout-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.65rem;
+        font-weight: 600;
+        color: var(--burgundy);
+        margin-bottom: 14px;
+      }
+
+      .editorial-callout.pine-tone .callout-title {
+        color: #f0d7a7;
+      }
+
+      .editorial-callout .letter-p {
+        margin-bottom: 14px;
+      }
+
+      .editorial-callout .letter-p:last-child {
+        margin-bottom: 0;
+      }
+
+      .editorial-callout.pine-tone .letter-p {
+        color: rgba(250, 247, 242, 0.88);
+      }
+
+      .letter-signoff {
+        margin-top: 42px;
+        padding-top: 28px;
+        border-top: 1px solid var(--gold-line);
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .signoff-name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        font-style: italic;
+        color: var(--pine);
         line-height: 1.2;
       }
 
-      .counter-label {
-        display: block;
-        font-size: 0.72rem;
+      .signoff-meta {
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        letter-spacing: 0.8px;
-        color: var(--text-muted);
-        margin-top: 4px;
       }
 
-      .counter-sub {
-        margin-top: 14px;
-        font-size: 0.86rem;
-        color: var(--text-muted);
+      /* Modern Editorial Photo Gallery */
+      .gallery-band {
+        background: var(--surface-warm);
+        border-top: 1px solid rgba(34, 29, 31, 0.06);
+        border-bottom: 1px solid rgba(34, 29, 31, 0.06);
       }
 
-      /* Featured Memory Photo Frame */
-      .memory-frame-section {
-        margin: 0 auto 38px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+      .gallery-grid {
+        column-count: 3;
+        column-gap: 18px;
       }
 
-      .polaroid-card {
+      .photo-tile {
         position: relative;
-        width: 100%;
-        max-width: 440px;
-        background: #ffffff;
-        padding: 14px 14px 20px;
-        border-radius: 22px;
-        border: 2px solid rgba(243, 210, 140, 0.78);
-        box-shadow: 0 18px 42px rgba(153, 27, 53, 0.16),
-          0 6px 18px rgba(200, 146, 59, 0.16);
-        transform: rotate(-1deg);
-        transition: transform 0.35s ease, box-shadow 0.35s ease;
-        cursor: zoom-in;
-      }
-
-      .polaroid-card:hover {
-        transform: rotate(0deg) translateY(-4px) scale(1.015);
-        box-shadow: 0 24px 52px rgba(153, 27, 53, 0.22),
-          0 0 28px rgba(243, 210, 140, 0.35);
-      }
-
-      .polaroid-ribbon {
-        position: absolute;
-        top: -15px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: linear-gradient(135deg, #b91c3c, #1b5e3c);
-        color: #fffaf0;
-        font-size: 0.78rem;
-        font-weight: 500;
-        letter-spacing: 0.5px;
-        padding: 5px 16px;
-        border-radius: 999px;
-        border: 1.5px solid rgba(243, 210, 140, 0.85);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-        white-space: nowrap;
-      }
-
-      .polaroid-img-wrap {
-        border-radius: 14px;
+        break-inside: avoid;
+        margin-bottom: 18px;
+        border-radius: var(--radius-md);
         overflow: hidden;
-        background: #fff5f6;
+        background: #e9e2d8;
+        cursor: zoom-in;
+        box-shadow: 0 10px 26px rgba(22, 40, 32, 0.06);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.35s ease;
       }
 
-      .polaroid-img-wrap img {
+      .photo-tile:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 44px rgba(22, 40, 32, 0.14);
+      }
+
+      .photo-tile img {
         width: 100%;
         height: auto;
         display: block;
-        object-fit: cover;
-        transition: transform 0.45s ease;
+        transition: transform 0.6s ease;
       }
 
-      .polaroid-card:hover .polaroid-img-wrap img {
-        transform: scale(1.02);
+      .photo-tile:hover img {
+        transform: scale(1.05);
       }
 
-      .polaroid-caption {
-        margin-top: 14px;
-        font-family: "Dancing Script", cursive;
-        font-size: 1.55rem;
-        font-weight: 700;
-        color: var(--xmas-red);
+      .photo-overlay {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 36px 16px 14px;
+        background: linear-gradient(
+          to top,
+          rgba(22, 40, 32, 0.82) 0%,
+          rgba(22, 40, 32, 0) 100%
+        );
+        color: #faf7f2;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
       }
 
-      .polaroid-sub {
-        margin-top: 4px;
-        font-size: 0.8rem;
-        color: var(--text-muted);
+      .photo-tile:hover .photo-overlay {
+        opacity: 1;
+        transform: translateY(0);
       }
 
-      /* Fullscreen Photo Lightbox Carousel */
+      .photo-overlay span {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.08rem;
+        font-style: italic;
+        line-height: 1.3;
+        display: block;
+      }
+
+      /* 31 Messages Interactive Deck */
+      .notes-deck {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid rgba(34, 29, 31, 0.08);
+        border-radius: 30px;
+        padding: 48px 44px;
+        text-align: center;
+        box-shadow: 0 22px 54px rgba(22, 40, 32, 0.05);
+      }
+
+      .note-index-badge {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(182, 141, 76, 0.1);
+        margin-bottom: 22px;
+      }
+
+      .note-spotlight {
+        min-height: 112px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.5rem, 3vw, 2.05rem);
+        font-style: italic;
+        line-height: 1.45;
+        color: var(--pine);
+        max-width: 680px;
+        margin: 0 auto 30px;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+      }
+
+      .note-spotlight.fade {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      .deck-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .ctrl-btn {
+        padding: 11px 22px;
+        border-radius: 999px;
+        border: 1px solid rgba(34, 29, 31, 0.14);
+        background: var(--surface);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 0.84rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .ctrl-btn:hover {
+        border-color: var(--pine);
+        background: var(--surface-warm);
+      }
+
+      .ctrl-btn.solid {
+        background: var(--pine);
+        border-color: var(--pine);
+        color: #faf7f2;
+      }
+
+      .ctrl-btn.solid:hover {
+        background: var(--burgundy);
+        border-color: var(--burgundy);
+      }
+
+      .all-notes-grid {
+        display: none;
+        margin-top: 34px;
+        padding-top: 30px;
+        border-top: 1px solid rgba(34, 29, 31, 0.08);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        text-align: left;
+      }
+
+      .all-notes-grid.open {
+        display: grid;
+      }
+
+      .note-card {
+        padding: 18px 20px;
+        border-radius: 16px;
+        background: var(--bg);
+        border: 1px solid rgba(34, 29, 31, 0.06);
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: #362e31;
+        transition: border-color 0.2s ease;
+      }
+
+      .note-card:hover {
+        border-color: var(--gold-line);
+      }
+
+      .note-num {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+
+      /* Minimal Closing Footer CTA */
+      .closing-band {
+        background: var(--pine);
+        color: #faf7f2;
+        text-align: center;
+        padding: 88px 24px;
+      }
+
+      .closing-inner {
+        max-width: 620px;
+        margin: 0 auto;
+      }
+
+      .closing-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+        font-weight: 500;
+        line-height: 1.15;
+        margin-bottom: 16px;
+      }
+
+      .closing-sub {
+        color: rgba(250, 247, 242, 0.75);
+        font-size: 0.96rem;
+        font-weight: 300;
+        margin-bottom: 32px;
+      }
+
+      .btn-rose {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 32px;
+        border-radius: 999px;
+        background: #faf7f2;
+        color: var(--burgundy);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .btn-rose:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+      }
+
+      .closing-foot {
+        margin-top: 38px;
+        font-size: 0.76rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(229, 198, 135, 0.7);
+      }
+
+      /* Fullscreen Minimal Lightbox */
       .lightbox {
         position: fixed;
         inset: 0;
         z-index: 100;
-        background: rgba(24, 6, 12, 0.92);
-        backdrop-filter: blur(10px);
+        background: rgba(15, 22, 19, 0.94);
+        backdrop-filter: blur(12px);
         display: none;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        padding: 24px 64px;
+        padding: 28px 68px;
       }
 
       .lightbox.open {
         display: flex;
       }
 
-      .lightbox-img-stage {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        max-width: 100%;
-        max-height: 80vh;
-      }
-
       .lightbox img {
         max-width: 88vw;
         max-height: 78vh;
-        width: auto;
-        height: auto;
-        border-radius: 18px;
-        border: 2.5px solid rgba(243, 210, 140, 0.85);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        border-radius: 14px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
         object-fit: contain;
       }
 
       .lightbox-caption {
-        margin-top: 14px;
-        color: #fff6ea;
-        font-family: "Dancing Script", cursive;
-        font-size: 1.55rem;
+        margin-top: 18px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.45rem;
+        font-style: italic;
+        color: #faf7f2;
         text-align: center;
       }
 
       .lightbox-counter {
         margin-top: 4px;
-        color: rgba(243, 210, 140, 0.9);
-        font-size: 0.85rem;
-        letter-spacing: 1px;
+        font-size: 0.76rem;
+        letter-spacing: 0.18em;
+        color: rgba(229, 198, 135, 0.85);
       }
 
-      .lightbox-btn {
+      .lb-nav,
+      .lb-close {
         position: fixed;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 46px;
-        height: 46px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
-        border: 1.5px solid rgba(243, 210, 140, 0.7);
-        background: rgba(185, 28, 60, 0.72);
-        color: #fff;
-        font-size: 1.5rem;
-        line-height: 1;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background 0.2s ease, transform 0.2s ease;
-        z-index: 105;
-      }
-
-      .lightbox-btn:hover {
-        background: rgba(185, 28, 60, 0.96);
-        transform: translateY(-50%) scale(1.08);
-      }
-
-      .lightbox-prev {
-        left: 16px;
-      }
-
-      .lightbox-next {
-        right: 16px;
-      }
-
-      .lightbox-close {
-        position: fixed;
-        top: 18px;
-        right: 20px;
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        border: 1.5px solid rgba(243, 210, 140, 0.7);
-        background: rgba(255, 255, 255, 0.14);
-        color: #fff;
+        border: 1px solid rgba(250, 247, 242, 0.24);
+        background: rgba(255, 255, 255, 0.08);
+        color: #faf7f2;
         font-size: 1.35rem;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: background 0.2s ease, transform 0.2s ease;
-        z-index: 105;
+        transition: background 0.2s ease, border-color 0.2s ease;
       }
 
-      .lightbox-close:hover {
-        background: rgba(185, 28, 60, 0.9);
-        transform: scale(1.08);
+      .lb-nav:hover,
+      .lb-close:hover {
+        background: rgba(124, 29, 46, 0.85);
+        border-color: rgba(229, 198, 135, 0.7);
       }
 
-      /* Christmas Memories Gallery Grid */
-      .gallery-section {
-        margin: 38px auto;
-        padding: 30px 22px;
-        border-radius: 28px;
-        background: linear-gradient(
-          145deg,
-          rgba(255, 244, 246, 0.85),
-          rgba(255, 250, 241, 0.9)
-        );
-        border: 1.5px solid rgba(200, 146, 59, 0.45);
-        box-shadow: 0 12px 30px rgba(185, 28, 60, 0.08);
+      .lb-prev {
+        top: 50%;
+        left: 20px;
+        transform: translateY(-50%);
       }
 
-      .gallery-heading {
-        font-family: "Dancing Script", cursive;
-        font-size: 2.25rem;
-        font-weight: 700;
-        color: var(--xmas-red);
-        margin-bottom: 6px;
+      .lb-next {
+        top: 50%;
+        right: 20px;
+        transform: translateY(-50%);
       }
 
-      .gallery-sub {
-        font-size: 0.9rem;
-        color: var(--text-muted);
-        margin-bottom: 24px;
+      .lb-close {
+        top: 20px;
+        right: 20px;
+        font-size: 1.1rem;
       }
 
-      .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
+      /* Subtle Scroll Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity 0.75s ease, transform 0.75s ease;
       }
 
-      .gallery-card {
-        background: #ffffff;
-        padding: 10px 10px 14px;
-        border-radius: 18px;
-        border: 1.5px solid rgba(243, 210, 140, 0.7);
-        box-shadow: 0 10px 24px rgba(153, 27, 53, 0.12);
-        cursor: zoom-in;
-        transition: transform 0.32s ease, box-shadow 0.32s ease;
-        display: flex;
-        flex-direction: column;
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
       }
 
-      .gallery-card:nth-child(odd) {
-        transform: rotate(-0.9deg);
-      }
-
-      .gallery-card:nth-child(even) {
-        transform: rotate(0.9deg);
-      }
-
-      .gallery-card:hover {
-        transform: rotate(0deg) translateY(-6px) scale(1.02);
-        box-shadow: 0 18px 36px rgba(153, 27, 53, 0.2),
-          0 0 20px rgba(243, 210, 140, 0.35);
-        z-index: 2;
-      }
-
-      .gallery-thumb {
-        width: 100%;
-        aspect-ratio: 3 / 4;
-        border-radius: 12px;
-        overflow: hidden;
-        background: #fff5f6;
-      }
-
-      .gallery-thumb img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-        transition: transform 0.45s ease;
-      }
-
-      .gallery-card:hover .gallery-thumb img {
-        transform: scale(1.06);
-      }
-
-      .gallery-cap {
-        margin-top: 10px;
-        font-family: "Dancing Script", cursive;
-        font-size: 1.2rem;
-        font-weight: 700;
-        color: var(--xmas-red);
-        line-height: 1.25;
-      }
-
-      @media (max-width: 768px) {
-        .gallery-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 12px;
+      /* Responsive */
+      @media (max-width: 960px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+          padding: 48px 20px 64px;
+          gap: 38px;
         }
 
-        .gallery-section {
-          padding: 22px 14px;
+        .hero-photo-frame {
+          max-width: 420px;
+          margin: 0 auto;
+        }
+
+        .gallery-grid {
+          column-count: 2;
+          column-gap: 12px;
+        }
+
+        .photo-tile {
+          margin-bottom: 12px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .section {
+          padding: 64px 18px;
+        }
+
+        .timer-strip {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 12px 8px;
+        }
+
+        .letter-shell {
+          padding: 36px 22px;
+          border-radius: 24px;
+        }
+
+        .editorial-callout {
+          padding: 24px 20px;
+        }
+
+        .notes-deck {
+          padding: 34px 20px;
+          border-radius: 24px;
+        }
+
+        .all-notes-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .photo-overlay {
+          opacity: 1;
+          transform: translateY(0);
         }
 
         .lightbox {
           padding: 20px 14px;
         }
 
-        .lightbox-btn {
+        .lb-nav {
           width: 38px;
           height: 38px;
-          font-size: 1.25rem;
-        }
-      }
-
-      /* Love Letter */
-      .message {
-        text-align: left;
-        font-size: 1.06rem;
-        line-height: 2;
-        font-weight: 300;
-        margin-bottom: 34px;
-      }
-
-      .message p {
-        margin-bottom: 20px;
-        padding: 16px 22px;
-        background: linear-gradient(
-          135deg,
-          rgba(255, 245, 246, 0.75),
-          rgba(255, 251, 246, 0.82)
-        );
-        border-radius: 20px;
-        border-left: 4px solid rgba(185, 28, 60, 0.45);
-        transition: transform 0.3s ease, background 0.3s ease,
-          box-shadow 0.3s ease;
-      }
-
-      .message p:hover {
-        transform: translateX(5px);
-        background: linear-gradient(
-          135deg,
-          rgba(255, 238, 241, 0.88),
-          rgba(255, 249, 240, 0.92)
-        );
-        box-shadow: 0 6px 18px rgba(185, 28, 60, 0.09);
-      }
-
-      .salutation {
-        font-family: "Playfair Display", serif;
-        font-size: 1.24rem;
-        font-weight: 600;
-        color: var(--xmas-red);
-      }
-
-      .letter-chapter {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        margin: 28px 0 16px;
-        font-family: "Dancing Script", cursive;
-        font-size: 1.85rem;
-        font-weight: 700;
-        color: var(--xmas-green);
-        text-align: center;
-      }
-
-      .letter-chapter::before,
-      .letter-chapter::after {
-        content: "";
-        flex: 1;
-        max-width: 90px;
-        height: 1.5px;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(200, 146, 59, 0.65),
-          transparent
-        );
-      }
-
-      .apology-box {
-        margin: 26px 0;
-        padding: 24px 26px;
-        border-radius: 24px;
-        background: linear-gradient(135deg, #fff0f3, #fff7f2);
-        border: 1.5px solid rgba(185, 28, 60, 0.25);
-        box-shadow: inset 0 2px 12px rgba(255, 195, 210, 0.25),
-          0 8px 24px rgba(185, 28, 60, 0.08);
-      }
-
-      .apology-box h3 {
-        font-family: "Dancing Script", cursive;
-        font-size: 2rem;
-        color: var(--xmas-red);
-        text-align: center;
-        margin-bottom: 12px;
-      }
-
-      .apology-box p {
-        background: rgba(255, 255, 255, 0.72);
-        border-left: 3.5px solid rgba(200, 146, 59, 0.6);
-        margin-bottom: 14px;
-      }
-
-      .apology-box p:last-child {
-        margin-bottom: 0;
-      }
-
-      .jar-actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-      }
-
-      .jar-btn-outline {
-        background: transparent;
-        color: var(--xmas-red);
-        border: 1.5px solid rgba(185, 28, 60, 0.45);
-        border-radius: 999px;
-        padding: 11px 22px;
-        font-family: "Poppins", sans-serif;
-        font-size: 0.9rem;
-        font-weight: 500;
-        cursor: pointer;
-        transition: all 0.25s ease;
-      }
-
-      .jar-btn-outline:hover {
-        background: rgba(185, 28, 60, 0.08);
-        transform: translateY(-2px);
-      }
-
-      .all-notes-list {
-        display: none;
-        margin-top: 22px;
-        text-align: left;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .all-notes-list.open {
-        display: grid;
-      }
-
-      .mini-note-card {
-        background: linear-gradient(135deg, #fff6f8, #fffbf2);
-        border: 1px solid rgba(200, 146, 59, 0.35);
-        border-radius: 16px;
-        padding: 14px 16px;
-        font-size: 0.9rem;
-        line-height: 1.65;
-        color: var(--text-body);
-      }
-
-      .mini-note-num {
-        display: inline-block;
-        font-family: "Playfair Display", serif;
-        font-weight: 700;
-        color: var(--xmas-red);
-        margin-right: 6px;
-      }
-
-      @media (max-width: 768px) {
-        .all-notes-list {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .highlight {
-        color: var(--xmas-red);
-        font-weight: 600;
-        padding: 1px 6px;
-        border-radius: 6px;
-        background: linear-gradient(
-          120deg,
-          rgba(243, 210, 140, 0.35),
-          rgba(255, 195, 210, 0.38)
-        );
-        display: inline-block;
-        transition: transform 0.25s ease;
-      }
-
-      .highlight:hover {
-        transform: scale(1.03);
-      }
-
-      .gratitude-box {
-        margin: 28px 0;
-        padding: 26px 28px;
-        border-radius: 24px;
-        background: linear-gradient(135deg, #fff1f3, #fef8ee);
-        border: 1.5px solid rgba(200, 146, 59, 0.5);
-        box-shadow: inset 0 2px 12px rgba(243, 210, 140, 0.22),
-          0 8px 24px rgba(185, 28, 60, 0.08);
-        text-align: center;
-      }
-
-      .gratitude-box h3 {
-        font-family: "Dancing Script", cursive;
-        font-size: 2.05rem;
-        color: var(--xmas-green);
-        margin-bottom: 10px;
-      }
-
-      .gratitude-box p {
-        font-size: 1.01rem;
-        line-height: 1.88;
-        color: var(--text-body);
-        font-style: italic;
-        margin: 0;
-        padding: 0;
-        background: none;
-        border: none;
-      }
-
-      .gratitude-box p:hover {
-        transform: none;
-        background: none;
-        box-shadow: none;
-      }
-
-      /* Interactive Christmas Love Note Jar */
-      .love-jar {
-        margin: 34px auto;
-        padding: 28px 24px;
-        border-radius: 26px;
-        background: rgba(255, 255, 255, 0.9);
-        border: 1.5px dashed rgba(27, 94, 60, 0.4);
-        box-shadow: 0 10px 26px rgba(185, 28, 60, 0.08);
-      }
-
-      .love-jar-title {
-        font-family: "Dancing Script", cursive;
-        font-size: 2rem;
-        color: var(--xmas-red);
-        margin-bottom: 10px;
-      }
-
-      .love-note-display {
-        min-height: 70px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 14px 18px;
-        margin: 14px auto 18px;
-        max-width: 650px;
-        border-radius: 18px;
-        background: linear-gradient(135deg, #fff5f6, #fffaf0);
-        color: var(--text-body);
-        font-size: 1rem;
-        line-height: 1.72;
-        font-style: italic;
-        transition: opacity 0.25s ease, transform 0.25s ease;
-      }
-
-      .love-note-display.fade {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-
-      .jar-btn {
-        background: linear-gradient(135deg, #1b5e3c, #27794f);
-        color: #fff;
-        border: none;
-        border-radius: 999px;
-        padding: 12px 28px;
-        font-family: "Poppins", sans-serif;
-        font-size: 0.94rem;
-        font-weight: 500;
-        cursor: pointer;
-        box-shadow: 0 8px 20px rgba(27, 94, 60, 0.3);
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
-      }
-
-      .jar-btn:hover {
-        transform: translateY(-3px) scale(1.03);
-        box-shadow: 0 12px 26px rgba(27, 94, 60, 0.4);
-      }
-
-      .jar-counter {
-        margin-top: 10px;
-        font-size: 0.82rem;
-        color: var(--text-muted);
-      }
-
-      /* Signature & CTA */
-      .signature {
-        margin-top: 34px;
-        font-family: "Dancing Script", cursive;
-        font-size: 1.8rem;
-        font-weight: 700;
-        color: var(--xmas-red);
-        line-height: 1.45;
-      }
-
-      .date-footer {
-        margin-top: 16px;
-        font-size: 0.95rem;
-        color: var(--text-muted);
-        font-style: italic;
-      }
-
-      .cta-row {
-        margin-top: 34px;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 14px;
-      }
-
-      .btn-love {
-        background: linear-gradient(
-          135deg,
-          #991b35 0%,
-          #c81e4a 55%,
-          #d97742 100%
-        );
-        color: #fff;
-        text-decoration: none;
-        padding: 16px 38px;
-        border-radius: 999px;
-        font-family: "Dancing Script", cursive;
-        font-size: 1.48rem;
-        font-weight: 700;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        box-shadow: 0 12px 30px rgba(153, 27, 53, 0.38),
-          inset 0 1px 0 rgba(255, 255, 255, 0.35);
-        position: relative;
-        overflow: hidden;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-
-      .btn-love::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.32),
-          transparent
-        );
-        transition: left 0.55s ease;
-      }
-
-      .btn-love:hover::before {
-        left: 100%;
-      }
-
-      .btn-love:hover {
-        transform: translateY(-4px) scale(1.04);
-        box-shadow: 0 16px 38px rgba(153, 27, 53, 0.48);
-      }
-
-      .tap-hint {
-        margin-top: 18px;
-        font-size: 0.82rem;
-        color: var(--text-muted);
-      }
-
-      @keyframes clickBurst {
-        0% {
-          transform: translate(-50%, 0) scale(0.3) rotate(0deg);
-          opacity: 1;
-        }
-        50% {
-          transform: translate(-50%, -34px) scale(1.25) rotate(160deg);
-          opacity: 1;
-        }
-        100% {
-          transform: translate(-50%, -70px) scale(0.55) rotate(320deg);
-          opacity: 0;
-        }
-      }
-
-      /* Responsive */
-      @media (max-width: 768px) {
-        .container {
-          padding: 90px 14px 40px;
-        }
-
-        .main-card {
-          padding: 36px 22px;
-          border-radius: 28px;
-        }
-
-        .counter-grid {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        .message {
-          font-size: 0.98rem;
-          line-height: 1.85;
-        }
-
-        .message p {
-          padding: 14px 16px;
-        }
-
-        .hero-emblem {
-          font-size: 2.5rem;
-        }
-
-        .hero-heart {
-          font-size: 3.1rem;
-        }
-
-        .pill-btn {
-          padding: 8px 14px;
-          font-size: 0.82rem;
         }
       }
     </style>
   </head>
   <body>
-    <!-- Twinkling Christmas Lights -->
-    <div class="christmas-lights" aria-hidden="true">
-      <div class="bulb gold"></div>
-      <div class="bulb red"></div>
-      <div class="bulb green"></div>
-      <div class="bulb warm"></div>
-      <div class="bulb red"></div>
-      <div class="bulb gold"></div>
-      <div class="bulb green"></div>
-      <div class="bulb warm"></div>
-      <div class="bulb red"></div>
-      <div class="bulb gold"></div>
-      <div class="bulb green"></div>
-      <div class="bulb warm"></div>
-      <div class="bulb red"></div>
-      <div class="bulb gold"></div>
-    </div>
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-    <div class="top-bar">
-      <a href="index.html" class="pill-btn">← Home</a>
-      <button type="button" id="music-toggle" class="pill-btn">
-        <span class="music-dot"></span>
-        <span id="music-label">Play Our Song</span>
-      </button>
-    </div>
+    <!-- Minimal Sticky Navigation -->
+    <header class="site-nav">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-back">← Home</a>
+        <div class="nav-brand">Kboy &amp; MJ</div>
+        <div class="nav-links">
+          <a href="#letter" class="nav-anchor">Letter</a>
+          <a href="#memories" class="nav-anchor">Memories</a>
+          <a href="#notes" class="nav-anchor">31 Notes</a>
+        </div>
+        <button type="button" id="music-toggle" class="audio-pill">
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span id="music-label">Play Duyog</span>
+        </button>
+      </div>
+    </header>
 
     <audio id="bg-music" loop preload="none">
       <source src="./image/duyog.mp3" type="audio/mpeg" />
     </audio>
 
-    <div class="floating-elements" aria-hidden="true">
-      <div class="floating-element" style="top: 12%; left: 4%; font-size: 2.2em">
-        🎄
-      </div>
-      <div
-        class="floating-element"
-        style="top: 20%; right: 7%; font-size: 2em; animation-delay: 2s"
-      >
-        ✨
-      </div>
-      <div
-        class="floating-element"
-        style="top: 44%; left: 9%; font-size: 2.1em; animation-delay: 4s"
-      >
-        ❄️
-      </div>
-      <div
-        class="floating-element"
-        style="top: 60%; right: 5%; font-size: 2.1em; animation-delay: 1s"
-      >
-        🎁
-      </div>
-      <div
-        class="floating-element"
-        style="top: 80%; left: 6%; font-size: 2.2em; animation-delay: 3s"
-      >
-        💖
-      </div>
-      <div
-        class="floating-element"
-        style="top: 34%; right: 14%; font-size: 1.8em; animation-delay: 5s"
-      >
-        🌟
-      </div>
-      <div
-        class="floating-element"
-        style="top: 74%; right: 12%; font-size: 2em; animation-delay: 6s"
-      >
-        🔔
-      </div>
-    </div>
-
-    <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
-
-    <div class="container">
-      <div class="main-card">
-        <div class="decoration" style="top: 20px; left: 26px">🎄</div>
-        <div class="decoration" style="top: 22px; right: 28px">🌟</div>
-        <div class="decoration" style="bottom: 65px; left: 32px">❄️</div>
-        <div class="decoration" style="bottom: 68px; right: 34px">🎁</div>
-
-        <div class="card-inner">
-          <div class="date-badge">
-            <span>🎄</span>
-            <span>Merry Christmas &amp; 31st Monthsary • December 26, 2026</span>
-            <span>❄️</span>
-          </div>
-
-          <h1 class="title">
-            Merry Christmas &amp; Happy 31st Monthsary, Mahal Ko
+    <!-- Editorial Split Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Christmas &amp; 31st Monthsary • Dec 26, 2026</div>
+          <h1 class="hero-title">
+            Merry Christmas &amp; Happy <em>31st Monthsary</em>, Mahal
           </h1>
-          <p class="subtitle">
-            2 Years &amp; 7 Months — and you are still the best Christmas gift
-            in my life
+          <p class="hero-lead">
+            Two years and seven months of grace, forgiveness, and choosing each
+            other. Out of everything in this world, still having you in my life
+            is the greatest Christmas gift I could ever ask for.
           </p>
 
-          <div
-            class="hero-emblem"
-            id="hero-heart"
-            title="Tap for festive love sparkles!"
-          >
-            <span>🎄</span>
-            <span class="hero-heart">❤️</span>
-            <span>🎁</span>
-          </div>
-
-          <!-- Live Time Together Counter -->
-          <div class="counter-box">
-            <div class="counter-heading">
-              ❄️ Grateful For Every Moment Since May 26, 2024 ❄️
+          <div class="timer-strip" aria-label="Time together since May 26, 2024">
+            <div class="timer-unit">
+              <span class="timer-num" id="years">2</span>
+              <span class="timer-lbl">Years</span>
             </div>
-            <div class="counter-grid">
-              <div class="counter-item">
-                <span class="counter-value" id="years">2</span>
-                <span class="counter-label">Years</span>
-              </div>
-              <div class="counter-item">
-                <span class="counter-value" id="months">7</span>
-                <span class="counter-label">Months</span>
-              </div>
-              <div class="counter-item">
-                <span class="counter-value" id="days">0</span>
-                <span class="counter-label">Days</span>
-              </div>
-              <div class="counter-item">
-                <span class="counter-value" id="hours">00</span>
-                <span class="counter-label">Hours</span>
-              </div>
-              <div class="counter-item">
-                <span class="counter-value" id="minutes">00</span>
-                <span class="counter-label">Minutes</span>
-              </div>
-              <div class="counter-item">
-                <span class="counter-value" id="seconds">00</span>
-                <span class="counter-label">Seconds</span>
-              </div>
+            <div class="timer-unit">
+              <span class="timer-num" id="months">7</span>
+              <span class="timer-lbl">Months</span>
             </div>
-            <div class="counter-sub" id="total-days-text">
-              31 precious months of grace, forgiveness, and love 🤍
+            <div class="timer-unit">
+              <span class="timer-num" id="days">0</span>
+              <span class="timer-lbl">Days</span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-num" id="hours">00</span>
+              <span class="timer-lbl">Hours</span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-num" id="minutes">00</span>
+              <span class="timer-lbl">Min</span>
+            </div>
+            <div class="timer-unit">
+              <span class="timer-num" id="seconds">00</span>
+              <span class="timer-lbl">Sec</span>
             </div>
           </div>
+          <p class="timer-footnote" id="total-days-text">
+            Loving you since May 26, 2024 — 31 months and counting.
+          </p>
 
-          <!-- Featured Couple Photobooth Memory -->
-          <div class="memory-frame-section">
-            <div
-              class="polaroid-card"
-              id="memory-photo-card"
-              data-index="0"
-              title="Tap to view full photo"
-            >
-              <div class="polaroid-ribbon">🎄 Us • Timeless Memories ✨</div>
-              <div class="polaroid-img-wrap">
-                <img
-                  src="./image/31st/1.jpg"
-                  alt="Kboy and MJ Timeless Photobooth strips with blue and white roses"
-                />
-              </div>
-              <div class="polaroid-caption">
-                My favorite person &amp; my favorite gift 🤍
-              </div>
-              <div class="polaroid-sub">Tap photo to view full size ✨</div>
-            </div>
-          </div>
-
-          <!-- Heartfelt Christmas & 31st Monthsary Message -->
-          <div class="message">
-            <p class="salutation">
-              Merry Christmas and Happy 31st Monthsary, mahal ko, my MJ 🎄🤍
-            </p>
-
-            <p>
-              Today is so extra special to me — not only because it's Christmas,
-              but because we are also celebrating our
-              <span class="highlight">31st monthsary</span> together. Two years
-              and seven months, mahal. Every time I look at how far we've come
-              since May 26, 2024, my heart feels so full of love, peace, and
-              endless gratitude. Out of every gift anyone could ever wish for
-              this Christmas,
-              <span class="highlight">
-                having you in my life will always be the greatest gift of all </span
-              >.
-            </p>
-
-            <div class="letter-chapter">Thank You For Loving Me Always 🎄</div>
-
-            <p>
-              First of all, mahal ko,
-              <span class="highlight">
-                I am so thankful to you for loving me always </span
-              >. Thank you for loving me on my best days and even on the days
-              when I'm tired, quiet, stressed, or hard to understand. Thank you
-              for every message, every call, every little check-in, and every
-              quiet way you care for me even when we're miles apart. Your love
-              feels like home — warm, gentle, patient, and real.
-            </p>
-
-            <p>
-              You have no idea how much strength your love gives me every single
-              day. Whenever life feels heavy or exhausting, just knowing that
-              you're there — loving me, cheering for me, and believing in me —
-              makes everything lighter.
-              <span class="highlight">Sobra ko ka-thankful nimo, mahal</span>,
-              because you love with your whole heart and you never stop showing
-              me what genuine love looks like.
-            </p>
-
-            <div class="letter-chapter">
-              Thank You For Accepting Me Again 🤍
-            </div>
-
-            <div class="apology-box">
-              <h3>From The Deepest Part Of My Heart</h3>
-              <p>
-                More than anything else, mahal, I want to say
-                <span class="highlight">
-                  thank you for accepting me again despite everything that
-                  happened in the past </span
-                >. I know I hurt you before. I know there were moments where my
-                mistakes, my shortcomings, and my actions broke your heart and
-                made you cry — and I am truly, deeply sorry for every single
-                tear I ever caused you.
-              </p>
-              <p>
-                You had every reason to walk away and protect yourself, yet with
-                the softest, strongest, and most forgiving heart I have ever
-                known,
-                <span class="highlight">you still gave me another chance</span>.
-                You didn't give up on me. You didn't give up on us. You chose
-                grace when it wasn't easy, and you trusted me with your heart
-                all over again.
-              </p>
-              <p>
-                I will never forget what it took for you to forgive me and let
-                me back in. That second chance is not something I take lightly —
-                it is the most precious gift you have ever given me, and I will
-                spend every day proving to you that I am worthy of it.
-              </p>
-            </div>
-
-            <div class="letter-chapter">
-              I'm So Lucky To Have You In My Life 🌟
-            </div>
-
-            <p>
-              Sometimes I just pause and think to myself how unbelievably
-              <span class="highlight">
-                lucky I am to have you in my life </span
-              >, MJ. Not everyone gets to be loved by someone as kind, loyal,
-              understanding, and pure-hearted as you. You are rare, mahal ko.
-              Your smile, your laugh, your patience, your faith, and the way you
-              care for the people around you make me fall in love with you over
-              and over again.
-            </p>
-
-            <p>
-              I am also so endlessly proud of you — proud of how hard you work,
-              how bravely you face your challenges, and how much you sacrifice
-              not only for your dreams and your family, but for us too. Please
-              never doubt your worth, lovelove. You deserve all the love,
-              respect, peace, and happiness in this world, and I want to spend
-              my life giving you exactly that.
-            </p>
-
-            <div class="gratitude-box">
-              <h3>My Christmas &amp; 31st Monthsary Promise 🎁</h3>
-              <p>
-                I promise to never take your love or your second chance for
-                granted, mahal. I promise to keep learning, keep growing, choose
-                patience over pride, communicate with honesty and gentleness,
-                and guard your heart like the treasure it is. I want to be the
-                reason you smile, feel safe, and feel deeply loved — every
-                single day from here on out.
-              </p>
-            </div>
-
-            <div class="letter-chapter">
-              My Christmas Wish &amp; Prayer For Us ✨
-            </div>
-
-            <p>
-              As we celebrate Christmas tonight and step into our 31st month
-              tomorrow, my prayer is simple: may God continue to bless you,
-              protect you, heal every past hurt completely, and fill your heart
-              with peace and joy. May He keep guiding our relationship,
-              strengthening our bond, and bringing us closer to the day we won't
-              have to count the distance anymore — when every Christmas morning
-              and every 26th of the month is spent right beside each other.
-            </p>
-
-            <p>
-              <span class="highlight">Love kaayo tika, mahal ko</span> — sobra
-              pa sa kaya nakong isulat diri. Thank you for loving me always.
-              Thank you for forgiving me, accepting me again, and giving me a
-              chance to love you better. I am the luckiest man alive because I
-              still get to call you mine.
-            </p>
-
-            <p>
-              <span class="highlight">
-                Merry Christmas and Happy 31st Monthsary, my love, my MJ </span
-              >
-              — ikaw ug ako, today, tomorrow, and forever 🎄💖❄️
-            </p>
-          </div>
-
-          <!-- Christmas Memories Gallery (All 14 Unique Photos) -->
-          <div class="gallery-section">
-            <h2 class="gallery-heading">Our Cherished Memories 🎄📸</h2>
-            <p class="gallery-sub">
-              Every picture reminds me how lucky I am to have you — tap any
-              photo to view full size ✨
-            </p>
-            <div class="gallery-grid" id="gallery-grid"></div>
-          </div>
-
-          <!-- Interactive Christmas Gift Notes (31 Messages for 31 Months) -->
-          <div class="love-jar">
-            <div class="love-jar-title">
-              31 Christmas &amp; Monthsary Messages For You, MJ 🎁💌
-            </div>
-            <div class="love-note-display" id="love-note-display">
-              One heartfelt message for each of our 31 months — tap below to
-              unwrap them one by one, or open all 31 at once ✨
-            </div>
-            <div class="jar-actions">
-              <button type="button" class="jar-btn" id="next-note-btn">
-                Unwrap Next Message 🎁
-              </button>
-              <button type="button" class="jar-btn-outline" id="toggle-all-btn">
-                Read All 31 Messages 📜
-              </button>
-            </div>
-            <div class="jar-counter" id="jar-counter">
-              31 heartfelt notes waiting for you 🤍
-            </div>
-            <div class="all-notes-list" id="all-notes-list"></div>
-          </div>
-
-          <div class="signature">
-            Merry Christmas &amp; Happy Monthsary,<br />
-            Forever grateful &amp; forever yours, Kboy 🎄💗
-          </div>
-
-          <div class="date-footer">
-            Christmas &amp; 31st Monthsary • December 26, 2026 • So lucky to
-            have you 🤍
-          </div>
-
-          <div class="cta-row">
-            <a href="flower.html" class="btn-love">
-              <span>Open Your Christmas Rose</span>
-              <span>🌹🎄</span>
-            </a>
-          </div>
-
-          <div class="tap-hint">
-            Psst: tap anywhere for festive Christmas sparkles &amp; hearts ✨❄️
+          <div class="hero-actions">
+            <a href="#letter" class="btn-primary">Read My Letter ↓</a>
+            <a href="#memories" class="btn-ghost">View Our Photos</a>
           </div>
         </div>
+
+        <figure
+          class="hero-photo-frame"
+          id="memory-photo-card"
+          title="Tap to view full photo"
+        >
+          <div class="hero-photo-wrap">
+            <img
+              src="./image/31st/1.jpg"
+              alt="Kboy and MJ Timeless Photobooth strips with blue and white roses"
+            />
+          </div>
+          <figcaption class="hero-photo-meta">
+            <strong>Timeless Memories</strong>
+            <span>Tap to zoom</span>
+          </figcaption>
+        </figure>
       </div>
+    </section>
+
+    <!-- Editorial Love Letter -->
+    <section class="section reveal" id="letter">
+      <div class="section-header">
+        <div class="section-kicker">A Christmas &amp; Monthsary Letter</div>
+        <h2 class="section-title">Thank You For Still Choosing Me</h2>
+        <p class="section-desc">
+          Written with a humble heart, endless gratitude, and all the love I have
+          for you, MJ.
+        </p>
+      </div>
+
+      <article class="letter-shell">
+        <p class="letter-opening">
+          Merry Christmas and Happy 31st Monthsary, mahal ko, my MJ.
+        </p>
+
+        <p class="letter-p">
+          Today feels so extra meaningful to me — not only because it is
+          Christmas, but because we are also celebrating our
+          <strong>31st monthsary</strong> together. Two years and seven months,
+          mahal. Every time I look back at how far we've come since May 26,
+          2024, my heart feels so full of peace and gratitude. Out of every gift
+          anyone could ever wish for this Christmas,
+          <span class="letter-em"
+            >having you in my life will always be the greatest gift of all</span
+          >.
+        </p>
+
+        <div class="chapter-block">
+          <div class="chapter-label">01 — Thank You For Loving Me Always</div>
+          <p class="letter-p">
+            First of all, mahal ko,
+            <strong>I am so thankful to you for loving me always</strong>. Thank
+            you for loving me on my best days and even on the days when I'm
+            tired, quiet, stressed, or hard to understand. Thank you for every
+            message, every call, every little check-in, and every gentle way you
+            care for me even when we're miles apart. Your love feels like home —
+            warm, patient, steady, and real.
+          </p>
+          <p class="letter-p">
+            You have no idea how much strength your love gives me every single
+            day. Whenever life feels heavy or exhausting, just knowing that
+            you're there — loving me, cheering for me, and believing in me —
+            makes everything lighter.
+            <span class="letter-em">Sobra ko ka-thankful nimo, mahal</span>,
+            because you love with your whole heart and never stop showing me
+            what genuine love looks like.
+          </p>
+        </div>
+
+        <div class="chapter-block">
+          <div class="chapter-label">02 — Thank You For Accepting Me Again</div>
+          <div class="editorial-callout">
+            <h3 class="callout-title">From The Deepest Part Of My Heart</h3>
+            <p class="letter-p">
+              More than anything else, mahal, I want to say
+              <strong
+                >thank you for accepting me again despite everything that
+                happened in the past</strong
+              >. I know I hurt you before. I know there were moments where my
+              mistakes, my shortcomings, and my actions broke your heart and
+              made you cry — and I am truly, deeply sorry for every single tear
+              I ever caused you.
+            </p>
+            <p class="letter-p">
+              You had every reason to walk away and protect yourself, yet with
+              the softest, strongest, and most forgiving heart I have ever
+              known,
+              <span class="letter-em">you still gave me another chance</span>.
+              You didn't give up on me. You didn't give up on us. You chose
+              grace when it wasn't easy, and you trusted me with your heart all
+              over again.
+            </p>
+            <p class="letter-p">
+              I will never forget what it took for you to forgive me and let me
+              back in. That second chance is not something I take lightly — it
+              is the most precious gift you have ever given me, and I will spend
+              every day proving to you that I am worthy of it.
+            </p>
+          </div>
+        </div>
+
+        <div class="chapter-block">
+          <div class="chapter-label">03 — So Lucky To Have You In My Life</div>
+          <p class="letter-p">
+            Sometimes I just pause and realize how unbelievably
+            <strong>lucky I am to have you in my life</strong>, MJ. Not everyone
+            gets to be loved by someone as kind, loyal, understanding, and
+            pure-hearted as you. You are rare, mahal ko. Your smile, your laugh,
+            your patience, your faith, and the way you care for the people
+            around you make me fall in love with you over and over again.
+          </p>
+          <p class="letter-p">
+            I am also endlessly proud of you — proud of how hard you work, how
+            bravely you face every challenge, and how much you sacrifice not
+            only for your dreams and your family, but for us too. Please never
+            doubt your worth, lovelove. You deserve all the love, respect,
+            peace, and happiness in this world, and I want to spend my life
+            giving you exactly that.
+          </p>
+        </div>
+
+        <div class="editorial-callout pine-tone">
+          <h3 class="callout-title">My Christmas &amp; 31st Monthsary Promise</h3>
+          <p class="letter-p">
+            I promise to never take your love or your second chance for granted,
+            mahal. I promise to keep learning, keep growing, choose patience
+            over pride, communicate with honesty and gentleness, and guard your
+            heart like the treasure it is. I want to be the reason you smile,
+            feel safe, and feel deeply loved — every single day from here on
+            out.
+          </p>
+        </div>
+
+        <div class="chapter-block">
+          <div class="chapter-label">04 — My Prayer &amp; Wish For Us</div>
+          <p class="letter-p">
+            As we celebrate Christmas and step into our 31st month together, my
+            prayer is simple: may God continue to bless you, protect you, heal
+            every past hurt completely, and fill your heart with peace and joy.
+            May He keep guiding our relationship and bringing us closer to the
+            day we won't have to count the distance anymore — when every
+            Christmas morning and every 26th of the month is spent right beside
+            each other.
+          </p>
+          <p class="letter-p">
+            <span class="letter-em">Love kaayo tika, mahal ko</span> — sobra pa
+            sa kaya nakong isulat diri. Thank you for loving me always. Thank
+            you for forgiving me, accepting me again, and giving me a chance to
+            love you better. I am the luckiest man alive because I still get to
+            call you mine.
+          </p>
+          <p class="letter-p">
+            <strong>Merry Christmas and Happy 31st Monthsary, my love</strong> —
+            ikaw ug ako, today, tomorrow, and forever.
+          </p>
+        </div>
+
+        <div class="letter-signoff">
+          <div>
+            <div class="signoff-meta">Forever grateful &amp; forever yours</div>
+            <div class="signoff-name">Kboy</div>
+          </div>
+          <div class="signoff-meta">December 26, 2026 • 31st Monthsary</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Modern Editorial Gallery Band -->
+    <div class="gallery-band" id="memories">
+      <section class="section reveal">
+        <div class="section-header">
+          <div class="section-kicker">14 Cherished Moments</div>
+          <h2 class="section-title">Our Memories Together</h2>
+          <p class="section-desc">
+            Every photo reminds me how blessed I am to have you. Tap any frame
+            to open the fullscreen gallery.
+          </p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
     </div>
 
+    <!-- 31 Minimal Messages Deck -->
+    <section class="section reveal" id="notes">
+      <div class="section-header">
+        <div class="section-kicker">One For Every Month</div>
+        <h2 class="section-title">31 Notes For Our 31 Months</h2>
+        <p class="section-desc">
+          Little reminders of how thankful I am for your love, your forgiveness,
+          and your presence in my life.
+        </p>
+      </div>
+
+      <div class="notes-deck">
+        <div class="note-index-badge" id="note-badge">Message 01 / 31</div>
+        <div class="note-spotlight" id="note-spotlight"></div>
+        <div class="deck-controls">
+          <button type="button" class="ctrl-btn" id="prev-note-btn">
+            ← Previous
+          </button>
+          <button type="button" class="ctrl-btn solid" id="next-note-btn">
+            Next Message →
+          </button>
+          <button type="button" class="ctrl-btn" id="shuffle-note-btn">
+            Surprise Me
+          </button>
+          <button type="button" class="ctrl-btn" id="toggle-all-btn">
+            View All 31
+          </button>
+        </div>
+        <div class="all-notes-grid" id="all-notes-grid"></div>
+      </div>
+    </section>
+
+    <!-- Refined Closing Footer -->
+    <footer class="closing-band">
+      <div class="closing-inner reveal">
+        <div class="section-kicker" style="color: #e5c687">
+          One More Little Gift
+        </div>
+        <h2 class="closing-title">A Christmas Rose For You, Mahal</h2>
+        <p class="closing-sub">
+          Merry Christmas and Happy 31st Monthsary, MJ. Thank you for loving me
+          always and for giving my heart a home in yours.
+        </p>
+        <a href="flower.html" class="btn-rose">Open Your Christmas Rose →</a>
+        <div class="closing-foot">May 26, 2024 — December 26, 2026 • Ikaw ug Ako</div>
+      </div>
+    </footer>
+
+    <!-- Fullscreen Lightbox -->
     <div class="lightbox" id="photo-lightbox" aria-hidden="true">
       <button
         type="button"
-        class="lightbox-close"
+        class="lb-close"
         id="lightbox-close"
         aria-label="Close photo viewer"
       >
@@ -1605,20 +1305,18 @@
       </button>
       <button
         type="button"
-        class="lightbox-btn lightbox-prev"
+        class="lb-nav lb-prev"
         id="lightbox-prev"
         aria-label="Previous photo"
       >
         ‹
       </button>
-      <div class="lightbox-img-stage">
-        <img id="lightbox-img" src="./image/31st/1.jpg" alt="Memory photo" />
-      </div>
+      <img id="lightbox-img" src="./image/31st/1.jpg" alt="Memory photo" />
       <div class="lightbox-caption" id="lightbox-caption"></div>
       <div class="lightbox-counter" id="lightbox-counter"></div>
       <button
         type="button"
-        class="lightbox-btn lightbox-next"
+        class="lb-nav lb-next"
         id="lightbox-next"
         aria-label="Next photo"
       >
@@ -1627,7 +1325,7 @@
     </div>
 
     <script>
-      // Relationship start date: May 26, 2024
+      // 1. Live Counter since May 26, 2024
       const START_DATE = new Date(2024, 4, 26, 0, 0, 0);
 
       function updateTogetherTimer() {
@@ -1647,7 +1345,6 @@
           ).getDate();
           days += daysInPrevMonth;
         }
-
         if (months < 0) {
           years -= 1;
           months += 12;
@@ -1670,253 +1367,163 @@
         document.getElementById("seconds").textContent = String(
           now.getSeconds()
         ).padStart(2, "0");
-
         document.getElementById(
           "total-days-text"
-        ).textContent = `${totalDays.toLocaleString()} days & ${totalMonths} months of being so lucky to have you 🎄🤍`;
+        ).textContent = `Since May 26, 2024 • ${totalDays.toLocaleString()} days & ${totalMonths} months of being so lucky to have you.`;
       }
 
       updateTogetherTimer();
       setInterval(updateTogetherTimer, 1000);
 
-      // Gentle falling snow + subtle festive sparkles
-      function createSnowflake() {
-        const flakes = ["❄️", "❅", "❆", "•", "✨", "🤍"];
-        const flake = document.createElement("div");
-        flake.className = "snowflake";
-        flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
-        flake.style.left = Math.random() * 100 + "vw";
-        const duration = Math.random() * 6 + 6;
-        flake.style.animationDuration = duration + "s";
-        flake.style.fontSize = Math.random() * 12 + 10 + "px";
-        flake.style.setProperty(
-          "--drift",
-          Math.floor(Math.random() * 90 - 45) + "px"
-        );
-        document.getElementById("snow-layer").appendChild(flake);
+      // 2. Subtle Canvas Snowfall
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      let flakes = [];
 
-        setTimeout(() => flake.remove(), duration * 1000 + 200);
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
       }
 
-      setInterval(createSnowflake, 320);
-      for (let i = 0; i < 18; i++) {
-        setTimeout(createSnowflake, i * 160);
+      function initSnow() {
+        resizeCanvas();
+        const count = Math.min(55, Math.floor(window.innerWidth / 24));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 0.9,
+          vy: Math.random() * 0.65 + 0.25,
+          vx: Math.random() * 0.35 - 0.175,
+          alpha: Math.random() * 0.45 + 0.2,
+        }));
       }
 
-      // 31 Interactive Christmas & Monthsary Love Notes (1 per month together)
-      const loveNotes = [
-        "Merry Christmas and Happy 31st Monthsary, mahal ko! You are the sweetest gift in my life. 🎄💖",
-        "Thank you for loving me always — even on the days when I don't feel like I deserve it. 🤍",
-        "Thank you for accepting me again despite everything that happened in the past. I will never forget your grace. ✨",
-        "I am deeply sorry for the times I hurt you before, and endlessly grateful that you still gave me another chance. 🌹",
-        "I am so, so lucky to have you in my life, MJ. Not everyone gets to be loved by a heart as pure as yours. 🌟",
-        "Every single day with you feels like a second chance at happiness that I promise to protect forever. 🎁",
-        "Thank you for never giving up on us even when distance and past mistakes made things hard. 💕",
-        "Sobra kaayo ko ka-blessed nga ikaw gihapon ang akong kauban, mahal ko. Love kaayo tika always! ❄️",
-        "Out of all the gifts under any Christmas tree, still having you by my side is the only one that truly matters. 🎄",
-        "Thank you for believing that I can grow and become a better partner for you every single day. 🤍",
-        "Your forgiveness taught me what real, selfless love looks like — I promise never to abuse your kindness. 💖",
-        "Even after 31 months, your smile still melts my heart and brightens my whole day. 😊✨",
-        "I promise to protect your peace, treasure your feelings, and love you more gently every day. 🌸",
-        "Thank you for every late-night talk, every reassuring message, and every prayer you whisper for us. 🙏💕",
-        "You are my peace, my safe place, my best friend, and my forever home, lovelove. 🏡❤️",
-        "I am so proud of how strong, hardworking, and kind you are — never forget how amazing you are, MJ. ⭐",
-        "Distance may separate our cities, pero dili gyud niya mabulag atong gugma sa usag usa. 💌",
-        "Thank you for your endless patience with me, mahal. I'm trying every day to be the man you deserve. 🤍",
-        "Looking at our photobooth pictures reminds me how happy my heart is whenever I'm with you. 📸💖",
-        "I'm so thankful that God kept us together through every storm and brought us to our 31st month. 🎄✨",
-        "Whenever you feel tired or down, remember you always have me cheering for you and loving you wholeheartedly. 🌷",
-        "You deserve every bit of love, loyalty, and happiness in this world — and I want to give that to you. 🎁💗",
-        "Thank you for staying when leaving would have been easier. I will cherish that choice forever. 🤍",
-        "Every morning I wake up thankful that I still get to say 'good morning, mahal ko' to you. ☀️💕",
-        "My biggest Christmas wish is for your heart to always be happy, healed, peaceful, and deeply loved. 🎄🌟",
-        "I promise to listen better, understand deeper, and never let pride come between our love. 🤝❤️",
-        "31 months of loving you, and I still choose you without a single second of hesitation. 💍✨",
-        "Thank you for making my ordinary days feel extraordinary just by being in my life. ❄️💖",
-        "I can't wait for the Christmases and monthsaries when I can finally hug you tightly in person. 🤗🎄",
-        "No matter what 2027 brings, ikaw ug ako — facing everything hand in hand and heart to heart. 💕",
-        "Merry Christmas and Happy 31st Monthsary, my love! Thank you for everything — I love you forever, MJ. 🎄❤️❄️",
-      ];
+      function drawSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.01) * 0.2;
+          if (f.y > canvas.height + 6) {
+            f.y = -6;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width + 6) f.x = -6;
+          if (f.x < -6) f.x = canvas.width + 6;
 
-      let noteIndex = -1;
-      const noteDisplay = document.getElementById("love-note-display");
-      const nextNoteBtn = document.getElementById("next-note-btn");
-      const toggleAllBtn = document.getElementById("toggle-all-btn");
-      const allNotesList = document.getElementById("all-notes-list");
-      const jarCounter = document.getElementById("jar-counter");
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(229, 198, 135, ${f.alpha * 0.85})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(drawSnow);
+      }
 
-      // Populate full 31-message list
-      loveNotes.forEach((text, i) => {
-        const card = document.createElement("div");
-        card.className = "mini-note-card";
-        card.innerHTML = `<span class="mini-note-num">#${i + 1}</span>${text}`;
-        allNotesList.appendChild(card);
-      });
+      initSnow();
+      drawSnow();
+      window.addEventListener("resize", initSnow);
 
-      nextNoteBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        noteIndex = (noteIndex + 1) % loveNotes.length;
-        noteDisplay.classList.add("fade");
-        setTimeout(() => {
-          noteDisplay.textContent = `"${loveNotes[noteIndex]}"`;
-          jarCounter.textContent = `Message ${noteIndex + 1} of ${
-            loveNotes.length
-          } 🎁`;
-          noteDisplay.classList.remove("fade");
-        }, 200);
-      });
-
-      toggleAllBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isOpen = allNotesList.classList.toggle("open");
-        toggleAllBtn.textContent = isOpen
-          ? "Hide All 31 Messages ▲"
-          : "Read All 31 Messages 📜";
-      });
-
-      // Music toggle
+      // 3. Music Toggle
       const musicToggle = document.getElementById("music-toggle");
       const musicLabel = document.getElementById("music-label");
       const bgMusic = document.getElementById("bg-music");
 
-      musicToggle.addEventListener("click", (e) => {
-        e.stopPropagation();
+      musicToggle.addEventListener("click", () => {
         if (bgMusic.paused) {
           bgMusic
             .play()
             .then(() => {
               musicToggle.classList.add("playing");
-              musicLabel.textContent = "Pause Song";
+              musicLabel.textContent = "Playing Duyog";
             })
             .catch(() => {
-              musicLabel.textContent = "Tap Again to Play";
+              musicLabel.textContent = "Tap Again";
             });
         } else {
           bgMusic.pause();
           musicToggle.classList.remove("playing");
-          musicLabel.textContent = "Play Our Song";
+          musicLabel.textContent = "Play Duyog";
         }
       });
 
-      // Festive burst on hero emblem click
-      document.getElementById("hero-heart").addEventListener("click", (e) => {
-        e.stopPropagation();
-        for (let i = 0; i < 9; i++) {
-          setTimeout(() => {
-            spawnBurst(
-              e.clientX + (Math.random() * 100 - 50),
-              e.clientY + (Math.random() * 50 - 25)
-            );
-          }, i * 55);
-        }
-      });
-
-      function spawnBurst(x, y) {
-        const emojis = ["❤️", "🎄", "❄️", "✨", "🎁", "💖", "🤍"];
-        const el = document.createElement("div");
-        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        el.style.position = "fixed";
-        el.style.left = x + "px";
-        el.style.top = y + "px";
-        el.style.fontSize = "24px";
-        el.style.pointerEvents = "none";
-        el.style.zIndex = "9999";
-        el.style.animation = "clickBurst 1s ease-out forwards";
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1000);
-      }
-
-      document.body.addEventListener("click", (e) => {
-        spawnBurst(e.clientX, e.clientY);
-      });
-
-      // Photo Gallery + Lightbox Carousel (14 unique memories)
+      // 4. 14-Photo Gallery + Lightbox Carousel
       const galleryPhotos = [
         {
           src: "./image/31st/1.jpg",
-          caption: "My favorite person & my favorite gift 🤍",
+          caption: "Timeless memories — my favorite person & my favorite gift.",
         },
         {
           src: "./image/31st/2.jpg",
-          caption: "So lucky to hold on to you 🎄",
+          caption: "So lucky to still hold on to you.",
         },
         {
           src: "./image/31st/3.jpg",
-          caption: "Every moment with you is priceless ✨",
+          caption: "Every single moment with you is priceless.",
         },
         {
           src: "./image/31st/4.jpg",
-          caption: "Thank you for loving me always 💖",
+          caption: "Thank you for loving me always.",
         },
         {
           src: "./image/31st/5.jpg",
-          caption: "My safest place & sweetest smile 🌹",
+          caption: "My safest place and sweetest smile.",
         },
         {
           src: "./image/31st/6.jpg",
-          caption: "Grateful for your second chance 🤍",
+          caption: "Forever grateful for your second chance.",
         },
         {
           src: "./image/31st/7.jpg",
-          caption: "You make my world brighter 🌟",
+          caption: "You make my whole world brighter.",
         },
         {
           src: "./image/31st/8.jpg",
-          caption: "31 months & counting, mahal ko 💕",
+          caption: "31 months and counting, mahal ko.",
         },
         {
           src: "./image/31st/9.jpg",
-          caption: "My best Christmas blessing 🎁",
+          caption: "My greatest Christmas blessing.",
         },
         {
           src: "./image/31st/10.jpg",
-          caption: "Forever proud of you, MJ ✨",
+          caption: "Forever proud of the woman you are, MJ.",
         },
         {
           src: "./image/31st/11.jpg",
-          caption: "Ikaw ug ako, always ❄️",
+          caption: "Ikaw ug ako, always.",
         },
         {
           src: "./image/31st/12.jpg",
-          caption: "Still choosing you every single day 💗",
+          caption: "Still choosing you every single day.",
         },
         {
           src: "./image/31st/13.jpg",
-          caption: "Love kaayo tika, lovelove 🎄",
+          caption: "Love kaayo tika, lovelove.",
         },
         {
           src: "./image/31st/14.jpg",
-          caption: "Merry Christmas & Happy 31st Monthsary ❤️",
+          caption: "Merry Christmas and Happy 31st Monthsary.",
         },
       ];
 
       const galleryGrid = document.getElementById("gallery-grid");
       galleryPhotos.slice(1).forEach((photo, offset) => {
         const idx = offset + 1;
-        const card = document.createElement("div");
-        card.className = "gallery-card";
-        card.innerHTML = `
-          <div class="gallery-thumb">
-            <img src="${photo.src}" alt="Memory ${idx + 1}" loading="lazy" />
-          </div>
-          <div class="gallery-cap">${photo.caption}</div>
+        const tile = document.createElement("figure");
+        tile.className = "photo-tile";
+        tile.innerHTML = `
+          <img src="${photo.src}" alt="${photo.caption}" loading="lazy" />
+          <figcaption class="photo-overlay">
+            <span>${photo.caption}</span>
+          </figcaption>
         `;
-        card.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openLightbox(idx);
-        });
-        galleryGrid.appendChild(card);
+        tile.addEventListener("click", () => openLightbox(idx));
+        galleryGrid.appendChild(tile);
       });
 
-      const photoCard = document.getElementById("memory-photo-card");
       const lightbox = document.getElementById("photo-lightbox");
       const lightboxImg = document.getElementById("lightbox-img");
       const lightboxCaption = document.getElementById("lightbox-caption");
       const lightboxCounter = document.getElementById("lightbox-counter");
-      const lightboxPrev = document.getElementById("lightbox-prev");
-      const lightboxNext = document.getElementById("lightbox-next");
-      const lightboxClose = document.getElementById("lightbox-close");
-
       let currentPhotoIndex = 0;
 
       function renderLightbox() {
@@ -1924,9 +1531,10 @@
         lightboxImg.src = item.src;
         lightboxImg.alt = item.caption;
         lightboxCaption.textContent = item.caption;
-        lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${
-          galleryPhotos.length
-        }`;
+        lightboxCounter.textContent = `${String(currentPhotoIndex + 1).padStart(
+          2,
+          "0"
+        )} / ${galleryPhotos.length}`;
       }
 
       function openLightbox(index) {
@@ -1948,28 +1556,19 @@
         renderLightbox();
       }
 
-      photoCard.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openLightbox(0);
-      });
-
-      lightboxPrev.addEventListener("click", (e) => {
-        e.stopPropagation();
-        stepLightbox(-1);
-      });
-
-      lightboxNext.addEventListener("click", (e) => {
-        e.stopPropagation();
-        stepLightbox(1);
-      });
-
-      lightboxClose.addEventListener("click", (e) => {
-        e.stopPropagation();
-        closeLightbox();
-      });
-
+      document
+        .getElementById("memory-photo-card")
+        .addEventListener("click", () => openLightbox(0));
+      document
+        .getElementById("lightbox-prev")
+        .addEventListener("click", () => stepLightbox(-1));
+      document
+        .getElementById("lightbox-next")
+        .addEventListener("click", () => stepLightbox(1));
+      document
+        .getElementById("lightbox-close")
+        .addEventListener("click", closeLightbox);
       lightbox.addEventListener("click", (e) => {
-        e.stopPropagation();
         if (e.target === lightbox) closeLightbox();
       });
 
@@ -1979,9 +1578,7 @@
       });
       lightbox.addEventListener("touchend", (e) => {
         const dx = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(dx) > 40) {
-          stepLightbox(dx < 0 ? 1 : -1);
-        }
+        if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
       });
 
       document.addEventListener("keydown", (e) => {
@@ -1990,6 +1587,119 @@
         if (e.key === "ArrowLeft") stepLightbox(-1);
         if (e.key === "ArrowRight") stepLightbox(1);
       });
+
+      // 5. 31 Heartfelt Messages Deck
+      const loveNotes = [
+        "Merry Christmas and Happy 31st Monthsary, mahal ko. You are the greatest gift in my life.",
+        "Thank you for loving me always — even on the days when I don't feel like I deserve it.",
+        "Thank you for accepting me again despite everything that happened in the past. I will never forget your grace.",
+        "I am deeply sorry for the times I hurt you before, and endlessly grateful that you still gave me another chance.",
+        "I am so, so lucky to have you in my life, MJ. Not everyone gets to be loved by a heart as pure as yours.",
+        "Every single day with you feels like a second chance at happiness that I promise to protect forever.",
+        "Thank you for never giving up on us even when distance and past mistakes made things hard.",
+        "Sobra kaayo ko ka-blessed nga ikaw gihapon ang akong kauban, mahal ko. Love kaayo tika always.",
+        "Out of all the gifts under any Christmas tree, still having you by my side is the only one that truly matters.",
+        "Thank you for believing that I can grow and become a better partner for you every single day.",
+        "Your forgiveness taught me what real, selfless love looks like — I promise never to take your kindness for granted.",
+        "Even after 31 months, your smile still melts my heart and brightens my entire day.",
+        "I promise to protect your peace, treasure your feelings, and love you more gently every day.",
+        "Thank you for every late-night talk, every reassuring message, and every prayer you whisper for us.",
+        "You are my peace, my safe place, my best friend, and my forever home, lovelove.",
+        "I am so proud of how strong, hardworking, and kind you are — never forget how amazing you are, MJ.",
+        "Distance may separate our cities, pero dili gyud niya mabulag atong gugma sa usag usa.",
+        "Thank you for your endless patience with me, mahal. I'm trying every day to be the man you deserve.",
+        "Looking at our photobooth pictures reminds me how happy my heart is whenever I'm with you.",
+        "I'm so thankful that God kept us together through every storm and brought us to our 31st month.",
+        "Whenever you feel tired or down, remember you always have me cheering for you and loving you wholeheartedly.",
+        "You deserve every bit of love, loyalty, and happiness in this world — and I want to give that to you.",
+        "Thank you for staying when leaving would have been easier. I will cherish that choice forever.",
+        "Every morning I wake up thankful that I still get to say good morning to you, mahal ko.",
+        "My biggest Christmas wish is for your heart to always be happy, healed, peaceful, and deeply loved.",
+        "I promise to listen better, understand deeper, and never let pride come between our love.",
+        "31 months of loving you, and I still choose you without a single second of hesitation.",
+        "Thank you for making my ordinary days feel extraordinary just by being in my life.",
+        "I can't wait for the Christmases and monthsaries when I can finally hug you tightly in person.",
+        "No matter what 2027 brings, ikaw ug ako — facing everything hand in hand and heart to heart.",
+        "Merry Christmas and Happy 31st Monthsary, my love. Thank you for everything — I love you forever, MJ.",
+      ];
+
+      let noteIndex = 0;
+      const noteBadge = document.getElementById("note-badge");
+      const noteSpotlight = document.getElementById("note-spotlight");
+      const allNotesGrid = document.getElementById("all-notes-grid");
+      const toggleAllBtn = document.getElementById("toggle-all-btn");
+
+      function renderSpotlight(animate = true) {
+        const update = () => {
+          noteBadge.textContent = `Message ${String(noteIndex + 1).padStart(
+            2,
+            "0"
+          )} / ${loveNotes.length}`;
+          noteSpotlight.textContent = `“${loveNotes[noteIndex]}”`;
+          noteSpotlight.classList.remove("fade");
+        };
+        if (animate) {
+          noteSpotlight.classList.add("fade");
+          setTimeout(update, 180);
+        } else {
+          update();
+        }
+      }
+
+      renderSpotlight(false);
+
+      loveNotes.forEach((text, i) => {
+        const card = document.createElement("div");
+        card.className = "note-card";
+        card.innerHTML = `<span class="note-num">NOTE ${String(i + 1).padStart(
+          2,
+          "0"
+        )}</span>${text}`;
+        allNotesGrid.appendChild(card);
+      });
+
+      document.getElementById("prev-note-btn").addEventListener("click", () => {
+        noteIndex = (noteIndex - 1 + loveNotes.length) % loveNotes.length;
+        renderSpotlight(true);
+      });
+
+      document.getElementById("next-note-btn").addEventListener("click", () => {
+        noteIndex = (noteIndex + 1) % loveNotes.length;
+        renderSpotlight(true);
+      });
+
+      document
+        .getElementById("shuffle-note-btn")
+        .addEventListener("click", () => {
+          let next = noteIndex;
+          while (next === noteIndex) {
+            next = Math.floor(Math.random() * loveNotes.length);
+          }
+          noteIndex = next;
+          renderSpotlight(true);
+        });
+
+      toggleAllBtn.addEventListener("click", () => {
+        const isOpen = allNotesGrid.classList.toggle("open");
+        toggleAllBtn.textContent = isOpen ? "Hide All 31" : "View All 31";
+      });
+
+      // 6. Scroll Reveal Observer
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
     </script>
   </body>
 </html>
