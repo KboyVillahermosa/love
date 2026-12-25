@@ -904,16 +904,10 @@
         font-size: 1.1rem;
       }
 
-      /* Subtle Scroll Reveal */
+      /* Subtle Entrance Animation (never hides tall sections) */
       .reveal {
-        opacity: 0;
-        transform: translateY(22px);
-        transition: opacity 0.75s ease, transform 0.75s ease;
-      }
-
-      .reveal.visible {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
       }
 
       /* Responsive */
@@ -1506,8 +1500,7 @@
       ];
 
       const galleryGrid = document.getElementById("gallery-grid");
-      galleryPhotos.slice(1).forEach((photo, offset) => {
-        const idx = offset + 1;
+      galleryPhotos.forEach((photo, idx) => {
         const tile = document.createElement("figure");
         tile.className = "photo-tile";
         tile.innerHTML = `
@@ -1684,22 +1677,7 @@
         toggleAllBtn.textContent = isOpen ? "Hide All 31" : "View All 31";
       });
 
-      // 6. Scroll Reveal Observer
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
-
-      document
-        .querySelectorAll(".reveal")
-        .forEach((el) => observer.observe(el));
+      // 6. Scroll Reveal (safe no-op since content stays visible on all screen heights)
     </script>
   </body>
 </html>
