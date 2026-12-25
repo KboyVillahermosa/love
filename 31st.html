@@ -3,18 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Happy 31st Monthsary, Mahal Ko</title>
+    <title>Merry Christmas &amp; Happy 31st Monthsary, Mahal Ko</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap");
 
       :root {
-        --rose-deep: #d61f69;
-        --rose-main: #ff2e88;
-        --rose-soft: #ff77b7;
-        --blush-bg: #fff5f9;
-        --gold-warm: #d99b52;
-        --text-body: #4a3a44;
-        --text-muted: #8a6d7b;
+        --xmas-red: #b91c3c;
+        --xmas-crimson: #991b35;
+        --xmas-rose: #e11d63;
+        --xmas-green: #1b5e3c;
+        --xmas-gold: #c8923b;
+        --xmas-gold-soft: #f3d28c;
+        --text-body: #432d35;
+        --text-muted: #7e5d68;
       }
 
       * {
@@ -27,36 +28,128 @@
         min-height: 100vh;
         font-family: "Poppins", sans-serif;
         color: var(--text-body);
-        background: linear-gradient(
-          -45deg,
-          #ffd1e6 0%,
-          #ffe6f1 28%,
-          #fff5f9 55%,
-          #fde2ec 78%,
-          #ffc8e0 100%
-        );
-        background-size: 400% 400%;
-        animation: gradientShift 16s ease infinite;
+        background: radial-gradient(
+            circle at 20% 15%,
+            rgba(200, 146, 59, 0.22) 0%,
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 82% 20%,
+            rgba(27, 94, 60, 0.28) 0%,
+            transparent 42%
+          ),
+          linear-gradient(
+            -45deg,
+            #2c0a16 0%,
+            #5e1229 28%,
+            #7d1935 55%,
+            #421527 80%,
+            #1e3328 100%
+          );
+        background-size: 100% 100%, 100% 100%, 350% 350%;
+        animation: nightGlow 18s ease infinite;
         overflow-x: hidden;
         position: relative;
       }
 
-      @keyframes gradientShift {
+      @keyframes nightGlow {
         0% {
-          background-position: 0% 50%;
+          background-position: 0% 0%, 0% 0%, 0% 50%;
         }
         50% {
-          background-position: 100% 50%;
+          background-position: 0% 0%, 0% 0%, 100% 50%;
         }
         100% {
-          background-position: 0% 50%;
+          background-position: 0% 0%, 0% 0%, 0% 50%;
+        }
+      }
+
+      /* Twinkling Christmas String Lights at Top */
+      .christmas-lights {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 36px;
+        display: flex;
+        justify-content: space-around;
+        align-items: flex-start;
+        padding: 0 10px;
+        pointer-events: none;
+        z-index: 25;
+        overflow: hidden;
+      }
+
+      .christmas-lights::before {
+        content: "";
+        position: absolute;
+        top: 5px;
+        left: -2%;
+        width: 104%;
+        height: 12px;
+        border-bottom: 2px solid rgba(255, 224, 166, 0.35);
+        border-radius: 50%;
+      }
+
+      .bulb {
+        width: 11px;
+        height: 17px;
+        border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+        margin-top: 10px;
+        position: relative;
+        animation: twinkleBulb 2.2s ease-in-out infinite;
+      }
+
+      .bulb::before {
+        content: "";
+        position: absolute;
+        top: -4px;
+        left: 2.5px;
+        width: 6px;
+        height: 5px;
+        background: #3d352e;
+        border-radius: 2px 2px 0 0;
+      }
+
+      .bulb.gold {
+        background: #ffd97d;
+        box-shadow: 0 0 14px 3px rgba(255, 217, 125, 0.85);
+      }
+
+      .bulb.red {
+        background: #ff4d6d;
+        box-shadow: 0 0 14px 3px rgba(255, 77, 109, 0.85);
+        animation-delay: 0.6s;
+      }
+
+      .bulb.green {
+        background: #4ade80;
+        box-shadow: 0 0 14px 3px rgba(74, 222, 128, 0.75);
+        animation-delay: 1.1s;
+      }
+
+      .bulb.warm {
+        background: #fff4d6;
+        box-shadow: 0 0 14px 3px rgba(255, 244, 214, 0.85);
+        animation-delay: 1.6s;
+      }
+
+      @keyframes twinkleBulb {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.42;
+          transform: scale(0.9);
         }
       }
 
       /* Top Navigation Bar */
       .top-bar {
         position: fixed;
-        top: 16px;
+        top: 34px;
         left: 0;
         right: 0;
         z-index: 20;
@@ -74,38 +167,38 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 10px 18px;
+        padding: 9px 18px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.85);
+        background: rgba(255, 250, 247, 0.92);
         backdrop-filter: blur(12px);
-        border: 1.5px solid rgba(255, 119, 183, 0.35);
-        color: var(--rose-deep);
-        font-size: 0.9rem;
+        border: 1.5px solid rgba(243, 210, 140, 0.75);
+        color: var(--xmas-red);
+        font-size: 0.88rem;
         font-weight: 500;
         text-decoration: none;
         cursor: pointer;
-        box-shadow: 0 8px 24px rgba(214, 31, 105, 0.12);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         transition: transform 0.25s ease, box-shadow 0.25s ease,
           background 0.25s ease;
       }
 
       .pill-btn:hover {
         transform: translateY(-2px);
-        background: rgba(255, 255, 255, 0.98);
-        box-shadow: 0 12px 28px rgba(214, 31, 105, 0.2);
+        background: #ffffff;
+        box-shadow: 0 12px 28px rgba(200, 146, 59, 0.35);
       }
 
       .music-dot {
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: #ccc;
+        background: #c8b6bd;
         transition: background 0.3s ease;
       }
 
       .pill-btn.playing .music-dot {
-        background: var(--rose-main);
-        box-shadow: 0 0 10px var(--rose-main);
+        background: var(--xmas-green);
+        box-shadow: 0 0 10px var(--xmas-green);
         animation: pulseDot 1.2s ease-in-out infinite;
       }
 
@@ -121,9 +214,9 @@
         }
       }
 
-      /* Floating background elements */
-      .floating-elements,
-      .hearts {
+      /* Snowfall & Floating Festive Elements */
+      .snow-layer,
+      .floating-elements {
         position: fixed;
         inset: 0;
         pointer-events: none;
@@ -133,15 +226,15 @@
         z-index: 0;
       }
 
-      .hearts {
+      .snow-layer {
         z-index: 1;
       }
 
       .floating-element {
         position: absolute;
-        opacity: 0.6;
+        opacity: 0.52;
         animation: gentleFloat 9s ease-in-out infinite;
-        filter: drop-shadow(0 4px 10px rgba(255, 105, 180, 0.25));
+        filter: drop-shadow(0 0 10px rgba(255, 220, 160, 0.35));
       }
 
       @keyframes gentleFloat {
@@ -150,32 +243,36 @@
           transform: translateY(0) rotate(0deg);
         }
         35% {
-          transform: translateY(-22px) rotate(7deg);
+          transform: translateY(-20px) rotate(6deg);
         }
         70% {
-          transform: translateY(-10px) rotate(-6deg);
+          transform: translateY(-9px) rotate(-6deg);
         }
       }
 
-      .heart {
+      .snowflake {
         position: absolute;
-        animation: floatUp 7s ease-in-out infinite;
-        filter: drop-shadow(0 0 8px rgba(255, 105, 180, 0.35));
+        top: -30px;
+        color: rgba(255, 255, 255, 0.9);
+        text-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+        animation: fallSnow linear forwards;
+        user-select: none;
       }
 
-      @keyframes floatUp {
+      @keyframes fallSnow {
         0% {
-          transform: translateY(105vh) rotate(0deg) scale(0.75);
+          transform: translateY(-5vh) translateX(0) rotate(0deg);
           opacity: 0;
         }
-        12% {
-          opacity: 0.85;
+        10% {
+          opacity: 0.92;
         }
-        85% {
+        90% {
           opacity: 0.85;
         }
         100% {
-          transform: translateY(-12vh) rotate(220deg) scale(1.15);
+          transform: translateY(108vh) translateX(var(--drift, 30px))
+            rotate(360deg);
           opacity: 0;
         }
       }
@@ -184,7 +281,7 @@
       .container {
         max-width: 900px;
         margin: 0 auto;
-        padding: 88px 20px 60px;
+        padding: 102px 20px 64px;
         position: relative;
         z-index: 2;
       }
@@ -192,18 +289,18 @@
       .main-card {
         position: relative;
         background: linear-gradient(
-          155deg,
-          rgba(255, 255, 255, 0.96),
-          rgba(255, 246, 251, 0.95)
+          160deg,
+          rgba(255, 252, 250, 0.97),
+          rgba(255, 245, 247, 0.96)
         );
-        border-radius: 38px;
-        padding: 58px 54px;
+        border-radius: 36px;
+        padding: 56px 52px;
         text-align: center;
-        border: 2.5px solid rgba(255, 182, 213, 0.45);
-        box-shadow: 0 28px 75px rgba(214, 31, 105, 0.18),
-          0 10px 30px rgba(255, 150, 195, 0.16),
+        border: 2.5px solid rgba(243, 210, 140, 0.72);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.42),
+          0 0 40px rgba(200, 146, 59, 0.2),
           inset 0 1px 0 rgba(255, 255, 255, 0.95);
-        backdrop-filter: blur(22px);
+        backdrop-filter: blur(20px);
         overflow: hidden;
       }
 
@@ -215,21 +312,21 @@
         width: 180%;
         height: 180%;
         background: radial-gradient(
-            circle at 20% 30%,
-            rgba(255, 182, 213, 0.16) 0%,
-            transparent 48%
-          ),
-          radial-gradient(
-            circle at 82% 22%,
-            rgba(255, 214, 170, 0.14) 0%,
+            circle at 18% 25%,
+            rgba(243, 210, 140, 0.16) 0%,
             transparent 45%
           ),
           radial-gradient(
-            circle at 60% 82%,
-            rgba(255, 119, 183, 0.12) 0%,
+            circle at 82% 20%,
+            rgba(185, 28, 60, 0.08) 0%,
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 55% 84%,
+            rgba(27, 94, 60, 0.07) 0%,
             transparent 48%
           );
-        animation: shimmer 12s ease-in-out infinite;
+        animation: shimmer 14s ease-in-out infinite;
         pointer-events: none;
       }
 
@@ -250,8 +347,8 @@
 
       .decoration {
         position: absolute;
-        font-size: 1.55em;
-        opacity: 0.48;
+        font-size: 1.6em;
+        opacity: 0.6;
         animation: twinkle 3.2s ease-in-out infinite;
         pointer-events: none;
       }
@@ -263,46 +360,54 @@
       @keyframes twinkle {
         0%,
         100% {
-          opacity: 0.4;
+          opacity: 0.45;
           transform: scale(1) rotate(0deg);
         }
         50% {
-          opacity: 0.9;
-          transform: scale(1.22) rotate(12deg);
+          opacity: 0.95;
+          transform: scale(1.2) rotate(10deg);
         }
       }
 
       .date-badge {
         display: inline-flex;
         align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: 8px;
         padding: 8px 20px;
         border-radius: 999px;
         background: linear-gradient(
           135deg,
-          rgba(255, 224, 238, 0.9),
-          rgba(255, 241, 247, 0.95)
+          rgba(185, 28, 60, 0.1),
+          rgba(27, 94, 60, 0.1)
         );
-        border: 1px solid rgba(255, 119, 183, 0.35);
-        color: var(--rose-deep);
-        font-size: 0.9rem;
-        font-weight: 500;
+        border: 1.5px solid rgba(200, 146, 59, 0.55);
+        color: var(--xmas-red);
+        font-size: 0.88rem;
+        font-weight: 600;
         letter-spacing: 0.4px;
         margin-bottom: 18px;
       }
 
       .title {
         font-family: "Dancing Script", cursive;
-        font-size: clamp(2.5rem, 5.5vw, 3.85rem);
+        font-size: clamp(2.4rem, 5.2vw, 3.7rem);
         font-weight: 700;
-        line-height: 1.15;
-        margin-bottom: 10px;
-        background: linear-gradient(45deg, #d61f69, #ff2e88, #ff77b7);
+        line-height: 1.18;
+        margin-bottom: 12px;
+        background: linear-gradient(
+          45deg,
+          #991b35,
+          #d61f52,
+          #c8923b,
+          #b91c3c
+        );
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
-        filter: drop-shadow(0 4px 14px rgba(255, 46, 136, 0.2));
-        animation: titleFloat 3.5s ease-in-out infinite;
+        filter: drop-shadow(0 4px 12px rgba(185, 28, 60, 0.18));
+        animation: titleFloat 3.6s ease-in-out infinite;
       }
 
       @keyframes titleFloat {
@@ -311,26 +416,33 @@
           transform: scale(1);
         }
         50% {
-          transform: scale(1.03);
+          transform: scale(1.025);
         }
       }
 
       .subtitle {
         font-family: "Playfair Display", serif;
         font-style: italic;
-        font-size: 1.12rem;
+        font-size: 1.08rem;
         color: var(--text-muted);
-        margin-bottom: 24px;
+        margin-bottom: 22px;
       }
 
-      .big-heart {
-        font-size: 4.1rem;
-        margin: 12px 0 28px;
-        display: inline-block;
-        animation: heartbeat 2.1s ease-in-out infinite;
-        filter: drop-shadow(0 8px 16px rgba(255, 46, 136, 0.32));
+      .hero-emblem {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 3.3rem;
+        margin: 6px 0 28px;
         cursor: pointer;
         user-select: none;
+      }
+
+      .hero-heart {
+        font-size: 4rem;
+        display: inline-block;
+        animation: heartbeat 2.1s ease-in-out infinite;
+        filter: drop-shadow(0 8px 16px rgba(185, 28, 60, 0.3));
       }
 
       @keyframes heartbeat {
@@ -356,22 +468,23 @@
       .counter-box {
         background: linear-gradient(
           135deg,
-          rgba(255, 240, 248, 0.85),
-          rgba(255, 250, 253, 0.92)
+          rgba(255, 243, 245, 0.92),
+          rgba(255, 250, 242, 0.95)
         );
-        border: 1.5px solid rgba(255, 145, 195, 0.35);
+        border: 1.5px solid rgba(200, 146, 59, 0.45);
         border-radius: 26px;
         padding: 24px 20px;
         margin: 0 auto 38px;
-        box-shadow: 0 10px 28px rgba(255, 105, 180, 0.1);
+        box-shadow: 0 10px 28px rgba(185, 28, 60, 0.08);
       }
 
       .counter-heading {
         font-family: "Playfair Display", serif;
         font-size: 1rem;
-        color: var(--rose-deep);
+        font-weight: 600;
+        color: var(--xmas-green);
         margin-bottom: 16px;
-        letter-spacing: 0.4px;
+        letter-spacing: 0.3px;
       }
 
       .counter-grid {
@@ -381,11 +494,11 @@
       }
 
       .counter-item {
-        background: rgba(255, 255, 255, 0.9);
+        background: #ffffff;
         border-radius: 16px;
         padding: 12px 6px;
-        border: 1px solid rgba(255, 182, 213, 0.35);
-        box-shadow: 0 4px 12px rgba(255, 105, 180, 0.07);
+        border: 1px solid rgba(200, 146, 59, 0.32);
+        box-shadow: 0 4px 12px rgba(185, 28, 60, 0.06);
       }
 
       .counter-value {
@@ -393,7 +506,7 @@
         font-family: "Playfair Display", serif;
         font-size: 1.55rem;
         font-weight: 700;
-        color: var(--rose-main);
+        color: var(--xmas-red);
         line-height: 1.2;
       }
 
@@ -415,7 +528,7 @@
       /* Love Letter */
       .message {
         text-align: left;
-        font-size: 1.07rem;
+        font-size: 1.06rem;
         line-height: 2;
         font-weight: 300;
         margin-bottom: 34px;
@@ -426,11 +539,11 @@
         padding: 16px 22px;
         background: linear-gradient(
           135deg,
-          rgba(255, 242, 249, 0.52),
-          rgba(255, 252, 254, 0.65)
+          rgba(255, 245, 246, 0.75),
+          rgba(255, 251, 246, 0.82)
         );
         border-radius: 20px;
-        border-left: 4px solid rgba(255, 105, 180, 0.38);
+        border-left: 4px solid rgba(185, 28, 60, 0.45);
         transition: transform 0.3s ease, background 0.3s ease,
           box-shadow 0.3s ease;
       }
@@ -439,59 +552,58 @@
         transform: translateX(5px);
         background: linear-gradient(
           135deg,
-          rgba(255, 232, 244, 0.65),
-          rgba(255, 248, 252, 0.75)
+          rgba(255, 238, 241, 0.88),
+          rgba(255, 249, 240, 0.92)
         );
-        box-shadow: 0 6px 18px rgba(255, 105, 180, 0.1);
+        box-shadow: 0 6px 18px rgba(185, 28, 60, 0.09);
       }
 
       .salutation {
         font-family: "Playfair Display", serif;
         font-size: 1.22rem;
-        font-weight: 500;
-        color: var(--rose-deep);
+        font-weight: 600;
+        color: var(--xmas-red);
       }
 
       .highlight {
-        color: var(--rose-deep);
+        color: var(--xmas-red);
         font-weight: 600;
         padding: 1px 6px;
         border-radius: 6px;
         background: linear-gradient(
           120deg,
-          rgba(255, 182, 213, 0.32),
-          rgba(255, 210, 230, 0.38)
+          rgba(243, 210, 140, 0.35),
+          rgba(255, 195, 210, 0.38)
         );
-        position: relative;
         display: inline-block;
         transition: transform 0.25s ease;
       }
 
       .highlight:hover {
-        transform: scale(1.04);
+        transform: scale(1.03);
       }
 
-      .promise-card {
-        margin: 30px 0;
+      .gratitude-box {
+        margin: 28px 0;
         padding: 26px 28px;
         border-radius: 24px;
-        background: linear-gradient(135deg, #ffe8f2, #fff5f8);
-        border: 1.5px solid rgba(214, 31, 105, 0.2);
-        box-shadow: inset 0 2px 12px rgba(255, 182, 213, 0.28),
-          0 8px 24px rgba(214, 31, 105, 0.08);
+        background: linear-gradient(135deg, #fff1f3, #fef8ee);
+        border: 1.5px solid rgba(200, 146, 59, 0.5);
+        box-shadow: inset 0 2px 12px rgba(243, 210, 140, 0.22),
+          0 8px 24px rgba(185, 28, 60, 0.08);
         text-align: center;
       }
 
-      .promise-card h3 {
+      .gratitude-box h3 {
         font-family: "Dancing Script", cursive;
-        font-size: 2rem;
-        color: var(--rose-deep);
+        font-size: 2.05rem;
+        color: var(--xmas-green);
         margin-bottom: 10px;
       }
 
-      .promise-card p {
-        font-size: 1rem;
-        line-height: 1.85;
+      .gratitude-box p {
+        font-size: 1.01rem;
+        line-height: 1.88;
         color: var(--text-body);
         font-style: italic;
         margin: 0;
@@ -500,42 +612,42 @@
         border: none;
       }
 
-      .promise-card p:hover {
+      .gratitude-box p:hover {
         transform: none;
         background: none;
         box-shadow: none;
       }
 
-      /* Interactive Love Jar */
+      /* Interactive Christmas Love Note Jar */
       .love-jar {
         margin: 34px auto;
         padding: 28px 24px;
         border-radius: 26px;
-        background: rgba(255, 255, 255, 0.85);
-        border: 1.5px dashed rgba(255, 105, 180, 0.45);
-        box-shadow: 0 10px 26px rgba(255, 105, 180, 0.1);
+        background: rgba(255, 255, 255, 0.9);
+        border: 1.5px dashed rgba(27, 94, 60, 0.4);
+        box-shadow: 0 10px 26px rgba(185, 28, 60, 0.08);
       }
 
       .love-jar-title {
         font-family: "Dancing Script", cursive;
-        font-size: 1.95rem;
-        color: var(--rose-deep);
+        font-size: 2rem;
+        color: var(--xmas-red);
         margin-bottom: 10px;
       }
 
       .love-note-display {
-        min-height: 68px;
+        min-height: 70px;
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 14px 18px;
         margin: 14px auto 18px;
-        max-width: 640px;
+        max-width: 650px;
         border-radius: 18px;
-        background: linear-gradient(135deg, #fff2f8, #fff9fc);
+        background: linear-gradient(135deg, #fff5f6, #fffaf0);
         color: var(--text-body);
         font-size: 1rem;
-        line-height: 1.7;
+        line-height: 1.72;
         font-style: italic;
         transition: opacity 0.25s ease, transform 0.25s ease;
       }
@@ -546,22 +658,22 @@
       }
 
       .jar-btn {
-        background: linear-gradient(135deg, #ff4fa3, #ff85c0);
+        background: linear-gradient(135deg, #1b5e3c, #27794f);
         color: #fff;
         border: none;
         border-radius: 999px;
-        padding: 12px 26px;
+        padding: 12px 28px;
         font-family: "Poppins", sans-serif;
-        font-size: 0.95rem;
+        font-size: 0.94rem;
         font-weight: 500;
         cursor: pointer;
-        box-shadow: 0 8px 20px rgba(255, 79, 163, 0.3);
+        box-shadow: 0 8px 20px rgba(27, 94, 60, 0.3);
         transition: transform 0.25s ease, box-shadow 0.25s ease;
       }
 
       .jar-btn:hover {
         transform: translateY(-3px) scale(1.03);
-        box-shadow: 0 12px 26px rgba(255, 79, 163, 0.4);
+        box-shadow: 0 12px 26px rgba(27, 94, 60, 0.4);
       }
 
       .jar-counter {
@@ -574,9 +686,9 @@
       .signature {
         margin-top: 34px;
         font-family: "Dancing Script", cursive;
-        font-size: 1.75rem;
+        font-size: 1.8rem;
         font-weight: 700;
-        color: var(--rose-deep);
+        color: var(--xmas-red);
         line-height: 1.45;
       }
 
@@ -596,18 +708,23 @@
       }
 
       .btn-love {
-        background: linear-gradient(135deg, #d61f69 0%, #ff2e88 55%, #ff77b7 100%);
+        background: linear-gradient(
+          135deg,
+          #991b35 0%,
+          #c81e4a 55%,
+          #d97742 100%
+        );
         color: #fff;
         text-decoration: none;
         padding: 16px 38px;
         border-radius: 999px;
         font-family: "Dancing Script", cursive;
-        font-size: 1.45rem;
+        font-size: 1.48rem;
         font-weight: 700;
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        box-shadow: 0 12px 30px rgba(214, 31, 105, 0.35),
+        box-shadow: 0 12px 30px rgba(153, 27, 53, 0.38),
           inset 0 1px 0 rgba(255, 255, 255, 0.35);
         position: relative;
         overflow: hidden;
@@ -636,7 +753,7 @@
 
       .btn-love:hover {
         transform: translateY(-4px) scale(1.04);
-        box-shadow: 0 16px 38px rgba(214, 31, 105, 0.45);
+        box-shadow: 0 16px 38px rgba(153, 27, 53, 0.48);
       }
 
       .tap-hint {
@@ -663,7 +780,7 @@
       /* Responsive */
       @media (max-width: 768px) {
         .container {
-          padding: 78px 14px 40px;
+          padding: 90px 14px 40px;
         }
 
         .main-card {
@@ -684,8 +801,12 @@
           padding: 14px 16px;
         }
 
-        .big-heart {
-          font-size: 3.2rem;
+        .hero-emblem {
+          font-size: 2.5rem;
+        }
+
+        .hero-heart {
+          font-size: 3.1rem;
         }
 
         .pill-btn {
@@ -696,6 +817,24 @@
     </style>
   </head>
   <body>
+    <!-- Twinkling Christmas Lights -->
+    <div class="christmas-lights" aria-hidden="true">
+      <div class="bulb gold"></div>
+      <div class="bulb red"></div>
+      <div class="bulb green"></div>
+      <div class="bulb warm"></div>
+      <div class="bulb red"></div>
+      <div class="bulb gold"></div>
+      <div class="bulb green"></div>
+      <div class="bulb warm"></div>
+      <div class="bulb red"></div>
+      <div class="bulb gold"></div>
+      <div class="bulb green"></div>
+      <div class="bulb warm"></div>
+      <div class="bulb red"></div>
+      <div class="bulb gold"></div>
+    </div>
+
     <div class="top-bar">
       <a href="index.html" class="pill-btn">← Home</a>
       <button type="button" id="music-toggle" class="pill-btn">
@@ -709,81 +848,85 @@
     </audio>
 
     <div class="floating-elements" aria-hidden="true">
-      <div class="floating-element" style="top: 10%; left: 5%; font-size: 2.3em">
-        🌸
+      <div class="floating-element" style="top: 12%; left: 4%; font-size: 2.2em">
+        🎄
       </div>
       <div
         class="floating-element"
-        style="top: 18%; right: 9%; font-size: 1.9em; animation-delay: 2s"
+        style="top: 20%; right: 7%; font-size: 2em; animation-delay: 2s"
       >
         ✨
       </div>
       <div
         class="floating-element"
-        style="top: 42%; left: 12%; font-size: 2.6em; animation-delay: 4s"
+        style="top: 44%; left: 9%; font-size: 2.1em; animation-delay: 4s"
       >
-        🦋
+        ❄️
       </div>
       <div
         class="floating-element"
-        style="top: 60%; right: 6%; font-size: 2.1em; animation-delay: 1s"
+        style="top: 60%; right: 5%; font-size: 2.1em; animation-delay: 1s"
       >
-        🌷
+        🎁
       </div>
       <div
         class="floating-element"
-        style="top: 80%; left: 7%; font-size: 2.3em; animation-delay: 3s"
+        style="top: 80%; left: 6%; font-size: 2.2em; animation-delay: 3s"
       >
         💖
       </div>
       <div
         class="floating-element"
-        style="top: 32%; right: 18%; font-size: 1.7em; animation-delay: 5s"
+        style="top: 34%; right: 14%; font-size: 1.8em; animation-delay: 5s"
       >
-        ⭐
+        🌟
       </div>
       <div
         class="floating-element"
-        style="top: 72%; right: 14%; font-size: 2.1em; animation-delay: 6s"
+        style="top: 74%; right: 12%; font-size: 2em; animation-delay: 6s"
       >
-        💝
+        🔔
       </div>
     </div>
 
-    <div class="hearts" id="hearts" aria-hidden="true"></div>
+    <div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
 
     <div class="container">
       <div class="main-card">
-        <div class="decoration" style="top: 22px; left: 28px">🌸</div>
-        <div class="decoration" style="top: 38px; right: 34px">✨</div>
-        <div class="decoration" style="bottom: 70px; left: 36px">🦋</div>
-        <div class="decoration" style="bottom: 90px; right: 42px">🌷</div>
+        <div class="decoration" style="top: 20px; left: 26px">🎄</div>
+        <div class="decoration" style="top: 22px; right: 28px">🌟</div>
+        <div class="decoration" style="bottom: 65px; left: 32px">❄️</div>
+        <div class="decoration" style="bottom: 68px; right: 34px">🎁</div>
 
         <div class="card-inner">
           <div class="date-badge">
             <span>🎄</span>
-            <span>December 26, 2026 • 2 Years &amp; 7 Months</span>
-            <span>💕</span>
+            <span>Merry Christmas &amp; 31st Monthsary • December 26, 2026</span>
+            <span>❄️</span>
           </div>
 
-          <h1 class="title">Happy 31st Monthsary, Mahal Ko</h1>
+          <h1 class="title">
+            Merry Christmas &amp; Happy 31st Monthsary, Mahal Ko
+          </h1>
           <p class="subtitle">
-            From May 26, 2024 to December 26, 2026 — and still choosing you every
-            single day
+            2 Years &amp; 7 Months — and you are still the best Christmas gift
+            in my life
           </p>
 
           <div
-            class="big-heart"
+            class="hero-emblem"
             id="hero-heart"
-            title="Tap for extra love!"
+            title="Tap for festive love sparkles!"
           >
-            💖
+            <span>🎄</span>
+            <span class="hero-heart">❤️</span>
+            <span>🎁</span>
           </div>
 
           <!-- Live Time Together Counter -->
           <div class="counter-box">
             <div class="counter-heading">
-              Every Second Loving You Since May 26, 2024
+              ❄️ Grateful For Every Moment Since May 26, 2024 ❄️
             </div>
             <div class="counter-grid">
               <div class="counter-item">
@@ -812,101 +955,106 @@
               </div>
             </div>
             <div class="counter-sub" id="total-days-text">
-              31 wonderful months of choosing each other 🤍
+              31 precious months of grace, forgiveness, and love 🤍
             </div>
           </div>
 
-          <!-- Heartfelt Message -->
+          <!-- Heartfelt Christmas & 31st Monthsary Message -->
           <div class="message">
             <p class="salutation">
-              Happy 31st monthsary, my love, my MJ 🤍
+              Merry Christmas and Happy 31st Monthsary, mahal ko, my MJ 🎄🤍
             </p>
 
             <p>
-              Grabe kaayo mahal,
-              <span class="highlight">31 months na ta</span> — two years and
-              seven months of laughter, late-night talks, quiet prayers, and
-              holding on to each other no matter how far apart we are. Celebrating
-              another December 26 right after Christmas feels so special, because
-              out of every gift in this world,
-              <span class="highlight">you will always be my greatest blessing</span>.
+              As we celebrate Christmas and welcome our
+              <span class="highlight">31st monthsary</span> together, my heart
+              is overflowing with gratitude. First of all,
+              <span class="highlight">thank you so much for loving me always</span>
+              — for your warm heart, your endless patience, and the way you keep
+              showing up for me with love that is so pure and genuine.
             </p>
 
             <p>
-              Another whole year has passed since our 19th monthsary last
-              December, and looking back at everything we've been through, I am
-              just so proud of us. We've had busy days, tiring weeks, little
-              misunderstandings, and moments where distance felt extra heavy —
-              yet <span class="highlight">you stayed</span>. You never stopped
-              loving me, believing in me, and choosing our relationship even when
-              things weren't easy.
+              More than anything, mahal,
+              <span class="highlight">
+                thank you for accepting me again despite everything that
+                happened in the past </span
+              >. I know I hurt you before, and I will never forget how painful
+              those moments were for you. You had every reason to walk away, yet
+              with the kindest and bravest heart,
+              <span class="highlight">you still gave me another chance</span>.
+              That forgiveness is something I will treasure for the rest of my
+              life.
             </p>
 
             <p>
-              <span class="highlight">Love kaayo tika, mahal</span>, more than
-              words on any screen could ever explain. Thank you for your endless
-              patience, your soft heart, your hard work, and every single effort
-              you pour into us and into your dreams. I see how hard you work
-              every day, and I want you to never forget how deeply proud of you I
-              am — always.
+              <span class="highlight">
+                I am so, so lucky to have you in my life </span
+              >, lovelove. Out of all the gifts under any Christmas tree, nothing
+              could ever compare to the gift of still having you by my side.
+              Sobra kaayo ko ka-blessed ug ka-thankful nga ikaw gihapon ang
+              akong kauban — thank you for believing that I can be better, and
+              for choosing us again.
             </p>
 
-            <div class="promise-card">
-              <h3>My Promise For 2027 &amp; Always</h3>
+            <div class="gratitude-box">
+              <h3>My Christmas &amp; 31st Monthsary Promise 🎁</h3>
               <p>
-                No matter what seasons come our way next year, ikaw ug ako —
-                always. I promise to keep growing for you, listening to you,
-                protecting your peace, and loving you deeper every single month
-                until we never have to count the distance anymore.
+                I will never take your second chance for granted, mahal. I
+                promise to protect your heart, love you gently, listen to you
+                deeply, and prove every single day that forgiving me and holding
+                on to me was worth it. Ikaw ug ako, always.
               </p>
             </div>
 
             <p>
-              I miss you so much every single day, lovelove. Even when we're
-              miles apart, you live in my heart, in my thoughts, and in every
-              plan I dream of for our future. May God continue to bless you,
-              strengthen us, and guide every step we take together.
+              Love kaayo tika, mahal ko. Thank you for staying, thank you for
+              forgiving me, and thank you for making my life brighter every
+              single day. May God fill your Christmas with peace, joy, and all
+              the blessings your beautiful heart deserves.
             </p>
 
             <p>
-              Happy 31st monthsary, mahal ko. Here's to ending 2026 with a
-              grateful heart and stepping into a brand new year still hand in
-              hand, heart to heart.
-              <span class="highlight">I choose you today, tomorrow, and forever</span>
-              💕
+              <span class="highlight">
+                Merry Christmas and Happy 31st Monthsary, my love </span
+              >
+              — I am forever grateful for you, today and always 🎄💖❄️
             </p>
           </div>
 
-          <!-- Interactive Love Note Jar -->
+          <!-- Interactive Christmas Gift Notes -->
           <div class="love-jar">
-            <div class="love-jar-title">Little Reminders For You, MJ 💌</div>
+            <div class="love-jar-title">
+              Open a Christmas Love Note, MJ 🎁💌
+            </div>
             <div class="love-note-display" id="love-note-display">
-              Tap the button below to open a sweet reminder from me ✨
+              Tap below to unwrap a little Christmas reminder from my heart ✨
             </div>
             <button type="button" class="jar-btn" id="next-note-btn">
-              Open a Love Note 💖
+              Unwrap a Note 🎁
             </button>
             <div class="jar-counter" id="jar-counter"></div>
           </div>
 
           <div class="signature">
-            Forever yours,<br />
-            Kboy — with all my love &amp; endless gratitude 💗
+            Merry Christmas &amp; Happy Monthsary,<br />
+            Forever grateful &amp; forever yours, Kboy 🎄💗
           </div>
 
           <div class="date-footer">
-            31st Monthsary • December 26, 2026 • Ikaw ug ako, always 🤍
+            Christmas &amp; 31st Monthsary • December 26, 2026 • So lucky to
+            have you 🤍
           </div>
 
           <div class="cta-row">
             <a href="flower.html" class="btn-love">
-              <span>Click Here for Your Rose</span>
-              <span>🌹✨</span>
+              <span>Open Your Christmas Rose</span>
+              <span>🌹🎄</span>
             </a>
           </div>
 
           <div class="tap-hint">
-            Psst: tap anywhere on the page for floating love sparkles ✨
+            Psst: tap anywhere for festive Christmas sparkles &amp; hearts ✨❄️
           </div>
         </div>
       </div>
@@ -959,52 +1107,46 @@
 
         document.getElementById(
           "total-days-text"
-        ).textContent = `${totalDays.toLocaleString()} days & ${totalMonths} months of loving you 🤍`;
+        ).textContent = `${totalDays.toLocaleString()} days & ${totalMonths} months of being so lucky to have you 🎄🤍`;
       }
 
       updateTogetherTimer();
       setInterval(updateTogetherTimer, 1000);
 
-      // Floating hearts background
-      function createHeart() {
-        const icons = [
-          "💖",
-          "💕",
-          "💗",
-          "💝",
-          "🌸",
-          "✨",
-          "🦋",
-          "🌷",
-          "🎀",
-          "🤍",
-        ];
-        const heart = document.createElement("div");
-        heart.className = "heart";
-        heart.textContent = icons[Math.floor(Math.random() * icons.length)];
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.animationDuration = Math.random() * 4 + 5 + "s";
-        heart.style.fontSize = Math.random() * 14 + 14 + "px";
-        document.getElementById("hearts").appendChild(heart);
+      // Gentle falling snow + subtle festive sparkles
+      function createSnowflake() {
+        const flakes = ["❄️", "❅", "❆", "•", "✨", "🤍"];
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        flake.style.left = Math.random() * 100 + "vw";
+        const duration = Math.random() * 6 + 6;
+        flake.style.animationDuration = duration + "s";
+        flake.style.fontSize = Math.random() * 12 + 10 + "px";
+        flake.style.setProperty(
+          "--drift",
+          Math.floor(Math.random() * 90 - 45) + "px"
+        );
+        document.getElementById("snow-layer").appendChild(flake);
 
-        setTimeout(() => heart.remove(), 9500);
+        setTimeout(() => flake.remove(), duration * 1000 + 200);
       }
 
-      setInterval(createHeart, 650);
-      for (let i = 0; i < 10; i++) {
-        setTimeout(createHeart, i * 180);
+      setInterval(createSnowflake, 320);
+      for (let i = 0; i < 18; i++) {
+        setTimeout(createSnowflake, i * 160);
       }
 
-      // Interactive Love Note Jar
+      // Interactive Christmas Love Notes
       const loveNotes = [
-        "You are my peace, my favorite notification, and my safest home, mahal. 🤍",
-        "Even after 31 months, your smile still gives me butterflies every single time. 🦋",
-        "I am endlessly proud of your strength, your hard work, and the woman you are becoming. ✨",
-        "Distance can separate our cities, pero dili gyud niya mabulag atong kasingkasing. 💕",
-        "Thank you for loving me patiently — even on my imperfect days. I'll never take you for granted. 🌸",
-        "Every prayer I whisper before sleeping always has your name in it, MJ. 🙏💖",
-        "Someday we won't need screens to say goodnight — I can't wait to hold your hand for real. 💑",
-        "Love kaayo tika, mahal ko. Always remember that you are worthy, cherished, and deeply loved. 🌹",
+        "You are the greatest Christmas gift God ever gave me, mahal. So lucky to have you! 🎄💖",
+        "Thank you for forgiving me and accepting me again — I promise to treasure your heart every single day. 🤍",
+        "Even after everything we've been through, you still chose to love me. I will never take your second chance for granted. ✨",
+        "Merry Christmas, MJ! My biggest wish this year and every year is simply to keep loving you right. 🎁❤️",
+        "Sobra ko ka-blessed nga naa ka sa akong kinabuhi, mahal ko. Love kaayo tika always! ❄️💕",
+        "Every time I think of you, I'm reminded how lucky I am to be loved by someone with a heart as pure as yours. 🌟",
+        "Thank you for loving me always, even when I wasn't perfect. I'm becoming better every day for you and for us. 🌹",
+        "Merry Christmas and Happy 31st Monthsary, lovelove! Ikaw ug ako, today, tomorrow, and always. 🎄🤍",
       ];
 
       let noteIndex = -1;
@@ -1018,7 +1160,7 @@
         noteDisplay.classList.add("fade");
         setTimeout(() => {
           noteDisplay.textContent = `"${loveNotes[noteIndex]}"`;
-          jarCounter.textContent = `Reminder ${noteIndex + 1} of ${
+          jarCounter.textContent = `Christmas Gift Note ${noteIndex + 1} of ${
             loveNotes.length
           }`;
           noteDisplay.classList.remove("fade");
@@ -1049,13 +1191,13 @@
         }
       });
 
-      // Heart burst on hero heart click
+      // Festive burst on hero emblem click
       document.getElementById("hero-heart").addEventListener("click", (e) => {
         e.stopPropagation();
-        for (let i = 0; i < 8; i++) {
+        for (let i = 0; i < 9; i++) {
           setTimeout(() => {
             spawnBurst(
-              e.clientX + (Math.random() * 90 - 45),
+              e.clientX + (Math.random() * 100 - 50),
               e.clientY + (Math.random() * 50 - 25)
             );
           }, i * 55);
@@ -1063,7 +1205,7 @@
       });
 
       function spawnBurst(x, y) {
-        const emojis = ["💕", "💖", "✨", "💝", "🌸", "🤍"];
+        const emojis = ["❤️", "🎄", "❄️", "✨", "🎁", "💖", "🤍"];
         const el = document.createElement("div");
         el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
         el.style.position = "fixed";
