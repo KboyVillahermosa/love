@@ -525,6 +525,110 @@
         color: var(--text-muted);
       }
 
+      /* Featured Memory Photo Frame */
+      .memory-frame-section {
+        margin: 0 auto 38px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .polaroid-card {
+        position: relative;
+        width: 100%;
+        max-width: 440px;
+        background: #ffffff;
+        padding: 14px 14px 20px;
+        border-radius: 22px;
+        border: 2px solid rgba(243, 210, 140, 0.78);
+        box-shadow: 0 18px 42px rgba(153, 27, 53, 0.16),
+          0 6px 18px rgba(200, 146, 59, 0.16);
+        transform: rotate(-1deg);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+        cursor: zoom-in;
+      }
+
+      .polaroid-card:hover {
+        transform: rotate(0deg) translateY(-4px) scale(1.015);
+        box-shadow: 0 24px 52px rgba(153, 27, 53, 0.22),
+          0 0 28px rgba(243, 210, 140, 0.35);
+      }
+
+      .polaroid-ribbon {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #b91c3c, #1b5e3c);
+        color: #fffaf0;
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        padding: 5px 16px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(243, 210, 140, 0.85);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+        white-space: nowrap;
+      }
+
+      .polaroid-img-wrap {
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff5f6;
+      }
+
+      .polaroid-img-wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+        transition: transform 0.45s ease;
+      }
+
+      .polaroid-card:hover .polaroid-img-wrap img {
+        transform: scale(1.02);
+      }
+
+      .polaroid-caption {
+        margin-top: 14px;
+        font-family: "Dancing Script", cursive;
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: var(--xmas-red);
+      }
+
+      .polaroid-sub {
+        margin-top: 4px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      /* Fullscreen Photo Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(24, 6, 12, 0.88);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        cursor: zoom-out;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-width: 92vw;
+        max-height: 88vh;
+        border-radius: 18px;
+        border: 2.5px solid rgba(243, 210, 140, 0.8);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      }
+
       /* Love Letter */
       .message {
         text-align: left;
@@ -959,6 +1063,27 @@
             </div>
           </div>
 
+          <!-- Featured Couple Photobooth Memory -->
+          <div class="memory-frame-section">
+            <div
+              class="polaroid-card"
+              id="memory-photo-card"
+              title="Tap to view full photo"
+            >
+              <div class="polaroid-ribbon">🎄 Us • Timeless Memories ✨</div>
+              <div class="polaroid-img-wrap">
+                <img
+                  src="./image/31st.jpg"
+                  alt="Kboy and MJ Timeless Photobooth strips with blue and white roses"
+                />
+              </div>
+              <div class="polaroid-caption">
+                My favorite person &amp; my favorite gift 🤍
+              </div>
+              <div class="polaroid-sub">Tap photo to view full size ✨</div>
+            </div>
+          </div>
+
           <!-- Heartfelt Christmas & 31st Monthsary Message -->
           <div class="message">
             <p class="salutation">
@@ -1058,6 +1183,13 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="lightbox" id="photo-lightbox" aria-hidden="true">
+      <img
+        src="./image/31st.jpg"
+        alt="Kboy and MJ Timeless Photobooth strips full view"
+      />
     </div>
 
     <script>
@@ -1221,6 +1353,29 @@
 
       document.body.addEventListener("click", (e) => {
         spawnBurst(e.clientX, e.clientY);
+      });
+
+      // Photo lightbox
+      const photoCard = document.getElementById("memory-photo-card");
+      const lightbox = document.getElementById("photo-lightbox");
+
+      photoCard.addEventListener("click", (e) => {
+        e.stopPropagation();
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+
+      lightbox.addEventListener("click", (e) => {
+        e.stopPropagation();
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) {
+          lightbox.classList.remove("open");
+          lightbox.setAttribute("aria-hidden", "true");
+        }
       });
     </script>
   </body>
